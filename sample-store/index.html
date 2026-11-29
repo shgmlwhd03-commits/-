@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부를지니마켓 · DT 정비툴 샘플 스토어 (오픈 준비 중)</title>
+<meta name="description" content="부를지니마켓 DT 정비툴 샘플 스토어 — 메뉴·구색 검토용 미리보기 페이지입니다. 실제 결제는 지원하지 않습니다.">
+<style>
+  :root{
+    --ink:#14181f;
+    --ink-2:#3d4653;
+    --ink-3:#6b7482;
+    --line:#e6e9ee;
+    --line-2:#eff1f5;
+    --bg:#ffffff;
+    --bg-soft:#f6f7f9;
+    --dt:#d81f2a;
+    --dt-dark:#a8151e;
+    --dt-soft:#fdeef0;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(20,24,31,.05), 0 8px 24px rgba(20,24,31,.06);
+    --barh:36px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.is-locked{overflow:hidden}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ── 최상단 고정 미리보기 배너 ── */
+  .preview-bar{
+    position:sticky;top:0;z-index:60;
+    background:#1d2430;color:#fff;
+    font-size:13px;font-weight:600;letter-spacing:0;
+    text-align:center;line-height:1.3;
+    padding:9px 14px;
+  }
+  .preview-bar b{color:#ffd6d9;font-weight:700}
+  .preview-bar .dot{
+    display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:#ff5a63;margin-right:7px;vertical-align:1px;
+    box-shadow:0 0 0 3px rgba(255,90,99,.22);
+  }
+
+  /* ── 스토어 헤더 ── */
+  .store-header{
+    position:sticky;top:var(--barh);z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;gap:22px;
+    padding-top:14px;padding-bottom:14px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+  .brand-mark{
+    width:42px;height:42px;border-radius:11px;flex:none;
+    background:var(--dt);color:#fff;
+    display:grid;place-items:center;
+    font-weight:800;font-size:17px;letter-spacing:-.04em;
+    box-shadow:0 3px 10px rgba(216,31,42,.28);
+  }
+  .brand-name{font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+  .brand-sub{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:0;margin-top:2px}
+  .brand-sub em{font-style:normal;color:var(--dt);font-weight:700}
+
+  .header-tools{display:flex;align-items:center;gap:10px;margin-left:auto;flex:1;justify-content:flex-end;min-width:0}
+  .search{
+    position:relative;display:flex;align-items:center;
+    flex:1;max-width:380px;min-width:0;
+  }
+  .search svg{position:absolute;left:13px;width:18px;height:18px;color:var(--ink-3);pointer-events:none}
+  .search input{
+    width:100%;height:44px;padding:0 40px 0 40px;
+    border:1px solid var(--line);border-radius:11px;
+    background:var(--bg-soft);color:var(--ink);
+    font:inherit;font-size:14px;letter-spacing:-.01em;
+    outline:none;transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .search input::placeholder{color:#9aa3b0}
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+  .search input:focus{
+    border-color:var(--dt);background:#fff;
+    box-shadow:0 0 0 3px rgba(216,31,42,.12);
+  }
+  .search-clear{
+    position:absolute;right:6px;width:30px;height:30px;border:0;border-radius:8px;
+    background:transparent;color:var(--ink-3);display:none;place-items:center;
+  }
+  .search-clear svg{position:static;width:15px;height:15px;pointer-events:auto}
+  .search.has-value .search-clear{display:grid}
+  .btn-notify{
+    flex:none;height:44px;padding:0 16px;
+    border:1px solid var(--line);border-radius:11px;background:#fff;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .btn-notify svg{width:16px;height:16px}
+  .btn-notify span{color:var(--ink-3);font-weight:600;font-size:12.5px}
+  .btn-notify:hover{border-color:#c9ced7;background:var(--bg-soft)}
+
+  /* ── 히어로 ── */
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 88% -10%, rgba(216,31,42,.07), transparent 62%),
+      linear-gradient(180deg,#fbfbfc 0%, #ffffff 100%);
+    border-bottom:1px solid var(--line-2);
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;
+    padding-top:44px;padding-bottom:46px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;color:var(--dt);
+    background:var(--dt-soft);border-radius:999px;padding:6px 12px;
+    letter-spacing:0;
+  }
+  .hero h2{
+    margin:16px 0 0;font-size:38px;line-height:1.24;letter-spacing:-.045em;font-weight:800;
+  }
+  .hero h2 .accent{color:var(--dt)}
+  .hero p.lead{
+    margin:14px 0 0;font-size:15.5px;color:var(--ink-2);line-height:1.62;max-width:44ch;
+  }
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{
+    font-size:12.5px;font-weight:650;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#fff;
+  }
+  .chip .k{color:var(--dt);font-weight:800;margin-right:5px}
+  .ship-line{
+    display:flex;align-items:flex-start;gap:9px;margin-top:22px;
+    padding:13px 15px;border-radius:12px;background:#fff;border:1px solid var(--line);
+    font-size:13.5px;color:var(--ink-2);max-width:460px;
+  }
+  .ship-line svg{width:19px;height:19px;flex:none;color:var(--dt);margin-top:1px}
+  .ship-line b{color:var(--ink);font-weight:750}
+  .ship-line .pending{
+    display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px;
+  }
+  .hero-media{position:relative}
+  .hero-media figure{
+    margin:0;border-radius:20px;overflow:hidden;
+    border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);
+  }
+  .hero-media img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .hero-media figcaption{
+    position:absolute;left:14px;bottom:14px;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);
+    border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--ink-2);
+    letter-spacing:0;
+  }
+
+  /* ── 안내 3단 ── */
+  .notes{border-bottom:1px solid var(--line-2);background:#fff}
+  .notes-inner{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    padding-top:24px;padding-bottom:24px;
+  }
+  .note{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:15px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-soft);
+  }
+  .note-ic{
+    width:34px;height:34px;border-radius:9px;flex:none;background:#fff;
+    display:grid;place-items:center;border:1px solid var(--line);color:var(--dt);
+  }
+  .note-ic svg{width:18px;height:18px}
+  .note b{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.02em}
+  .note p{margin:3px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.5;letter-spacing:0}
+
+  /* ── 카탈로그 ── */
+  .catalog{padding-top:34px;padding-bottom:12px}
+  .catalog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .catalog-head h2{margin:0;font-size:24px;letter-spacing:-.04em;font-weight:800}
+  .catalog-head h2 .num{color:var(--dt);font-size:17px;font-weight:800;margin-left:6px;vertical-align:2px}
+  .catalog-head .meta{margin:0;font-size:12.5px;color:var(--ink-3);letter-spacing:0}
+  .catalog-head .meta b{color:var(--ink-2);font-weight:700}
+
+  .tabs{
+    display:flex;gap:8px;overflow-x:auto;margin:16px -18px 0;padding:2px 18px 12px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;display:inline-flex;align-items:center;gap:7px;
+    height:40px;padding:0 15px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font-size:13.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  }
+  .tab .cnt{
+    font-size:11.5px;font-weight:800;color:var(--ink-3);
+    background:var(--bg-soft);border-radius:999px;padding:1px 6px;letter-spacing:0;
+  }
+  .tab:hover{border-color:#c9ced7}
+  .tab[aria-selected="true"]{
+    background:var(--ink);border-color:var(--ink);color:#fff;
+    box-shadow:0 2px 8px rgba(20,24,31,.16);
+  }
+  .tab[aria-selected="true"] .cnt{background:rgba(255,255,255,.16);color:#fff}
+  .tab .warn{font-size:10.5px;font-weight:800;color:var(--dt);letter-spacing:0}
+  .tab[aria-selected="true"] .warn{color:#ffb3b8}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px;
+    margin-top:14px;
+  }
+  .card{
+    display:flex;flex-direction:column;text-align:left;width:100%;
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+    padding:0;overflow:hidden;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7dbe2}
+  .card:focus-visible{outline:3px solid rgba(216,31,42,.35);outline-offset:2px}
+  .thumb{
+    position:relative;aspect-ratio:4/3;background:
+      linear-gradient(150deg,#f4f5f7 0%,#eceef2 100%);
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(20,24,31,.028) 0 1px, transparent 1px 9px);
+    pointer-events:none;
+  }
+  .thumb svg.ico{width:56%;max-width:96px;height:auto;color:#303844;opacity:.82;position:relative;z-index:1}
+  .badge{
+    position:absolute;top:10px;left:10px;z-index:2;
+    font-size:11px;font-weight:800;letter-spacing:0;
+    border-radius:5px;padding:4px 7px;
+    background:var(--ink);color:#fff;
+  }
+  .badge.soft{background:#fff;color:var(--dt);border:1px solid #f3c9cd}
+  .card-body{display:flex;flex-direction:column;flex:1;gap:7px;padding:13px 13px 15px}
+  .card-cat{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+  .card-title{
+    font-size:14.5px;font-weight:750;line-height:1.38;letter-spacing:-.03em;margin:0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-code{font-size:11.5px;color:var(--ink-3);letter-spacing:0;font-variant-numeric:tabular-nums}
+  .card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+  .tag{
+    font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:0;
+    background:var(--bg-soft);border-radius:4px;padding:2px 6px;
+  }
+  .card-price{
+    margin-top:auto;padding-top:11px;border-top:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .card-price .val{font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+  .card-price .go{
+    font-size:11.5px;font-weight:700;color:var(--dt);letter-spacing:-.01em;
+    display:inline-flex;align-items:center;gap:3px;
+  }
+  .card-price .go svg{width:12px;height:12px}
+
+  .empty{
+    display:none;text-align:center;padding:56px 18px 60px;
+    border:1px dashed var(--line);border-radius:var(--radius);background:var(--bg-soft);
+    margin-top:14px;
+  }
+  .empty.on{display:block}
+  .empty .em{font-size:15px;font-weight:750;letter-spacing:-.03em}
+  .empty p{margin:6px 0 16px;font-size:13px;color:var(--ink-3)}
+  .empty button{
+    height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);
+    background:var(--ink);color:#fff;font-size:13px;font-weight:700;
+  }
+
+  /* ── 규격 안내(가이드) ── */
+  .guide{margin-top:44px;border-top:1px solid var(--line-2);background:var(--bg-soft)}
+  .guide-inner{
+    display:grid;grid-template-columns:1fr .82fr;gap:34px;align-items:center;
+    padding-top:40px;padding-bottom:44px;
+  }
+  .guide h2{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.045em;font-weight:800}
+  .guide h2 .accent{color:var(--dt)}
+  .guide p{margin:12px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.65;max-width:46ch}
+  .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:470px}
+  .steps li{
+    display:flex;gap:12px;align-items:flex-start;background:#fff;
+    border:1px solid var(--line);border-radius:11px;padding:13px 15px;
+  }
+  .steps .n{
+    width:23px;height:23px;border-radius:50%;flex:none;background:var(--dt-soft);color:var(--dt);
+    display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px;
+  }
+  .steps b{font-size:13.5px;font-weight:750;letter-spacing:-.02em}
+  .steps span{display:block;font-size:12.5px;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+  .guide-media figure{
+    margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:#11141a;box-shadow:var(--shadow);
+  }
+  .guide-media img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center}
+
+  /* ── 푸터 ── */
+  .site-footer{border-top:1px solid var(--line);background:#fff}
+  .footer-inner{padding-top:30px;padding-bottom:38px}
+  .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .footer-brand .brand-mark{width:32px;height:32px;border-radius:9px;font-size:13px}
+  .footer-brand b{font-size:14.5px;font-weight:800;letter-spacing:-.03em}
+  .footer-line{
+    margin:0;font-size:12.5px;color:var(--ink-3);line-height:1.7;letter-spacing:0;max-width:70ch;
+  }
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .footer-links span{
+    font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:0;
+    border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--bg-soft);
+  }
+  .footer-copy{margin:18px 0 0;font-size:11.5px;color:#9aa3b0;letter-spacing:0}
+
+  /* ── 상세 모달 ── */
+  dialog.modal{
+    width:min(760px, calc(100% - 28px));
+    max-height:min(88vh, 900px);
+    padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);
+    box-shadow:0 24px 70px rgba(15,19,26,.3);
+    overflow:auto;
+  }
+  dialog.modal::backdrop{background:rgba(16,20,27,.52);backdrop-filter:blur(2px)}
+  .modal-head{
+    position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;
+    padding:14px 18px;background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line-2);backdrop-filter:blur(8px);
+  }
+  .modal-head .path{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+  .modal-close{
+    margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;display:grid;place-items:center;color:var(--ink-2);
+  }
+  .modal-close:hover{background:var(--bg-soft)}
+  .modal-close svg{width:17px;height:17px}
+  .modal-body{padding:20px 18px 6px}
+  .m-title{
+    margin:0;font-size:21px;line-height:1.34;letter-spacing:-.04em;font-weight:800;
+  }
+  .m-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+  .m-code{
+    font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:0;
+    background:var(--bg-soft);border-radius:5px;padding:3px 8px;font-variant-numeric:tabular-nums;
+  }
+  .m-badge{
+    font-size:11px;font-weight:800;letter-spacing:0;border-radius:5px;padding:3px 8px;
+    background:var(--ink);color:#fff;
+  }
+  .m-badge.soft{background:var(--dt-soft);color:var(--dt-dark)}
+  .m-price{
+    margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#fff, #fbfbfc);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .m-price .lab{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+  .m-price .val{font-size:18px;font-weight:800;letter-spacing:-.04em}
+  .m-price .hint{font-size:11.5px;color:var(--ink-3);letter-spacing:0}
+  .m-sec{margin-top:22px}
+  .m-sec h4{
+    margin:0 0 9px;font-size:13px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:7px;
+  }
+  .m-sec h4 .d{width:4px;height:13px;border-radius:2px;background:var(--dt)}
+  .m-sec h4 small{
+    font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-left:auto;
+  }
+  table.spec{width:100%;border-collapse:collapse;font-size:13px;letter-spacing:0}
+  table.spec th, table.spec td{
+    text-align:left;padding:9px 11px;border-bottom:1px solid var(--line-2);vertical-align:top;
+  }
+  table.spec th{
+    width:34%;color:var(--ink-2);font-weight:700;background:var(--bg-soft);
+    border-bottom:1px solid var(--line-2);
+  }
+  table.spec tr:first-child th, table.spec tr:first-child td{border-top:1px solid var(--line-2)}
+  table.spec td{color:var(--ink);font-weight:600}
+  .m-note{
+    margin:10px 0 0;font-size:12px;color:var(--ink-3);line-height:1.6;letter-spacing:0;
+  }
+  .ship-box{
+    display:grid;gap:9px;
+  }
+  .ship-row{
+    display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);
+    border-radius:10px;padding:12px 13px;background:#fff;
+  }
+  .ship-row.active{border-color:#f0c3c7;background:#fffafb}
+  .ship-row .ic{
+    width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;
+    background:var(--bg-soft);color:var(--ink-2);
+  }
+  .ship-row.active .ic{background:var(--dt-soft);color:var(--dt)}
+  .ship-row .ic svg{width:16px;height:16px}
+  .ship-row b{font-size:13px;font-weight:750;letter-spacing:-.02em;display:flex;gap:6px;align-items:center}
+  .ship-row .pill{
+    font-size:10.5px;font-weight:800;color:var(--ink-3);border:1px solid var(--line);
+    border-radius:4px;padding:1px 5px;letter-spacing:0;
+  }
+  .ship-row.active .pill{color:var(--dt);border-color:#f0c3c7;background:#fff}
+  .ship-row p{margin:3px 0 0;font-size:12px;color:var(--ink-3);letter-spacing:0;line-height:1.55}
+  .modal-foot{
+    position:sticky;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;
+    padding:14px 18px 16px;background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line-2);backdrop-filter:blur(8px);
+  }
+  .btn-buy{
+    flex:1;height:50px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg-soft);color:#9aa3b0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:not-allowed;
+  }
+  .btn-buy svg{width:17px;height:17px}
+  .modal-foot .note{
+    font-size:11px;color:var(--ink-3);letter-spacing:0;padding:0;background:none;border:0;
+    display:block;max-width:44%;line-height:1.45;
+  }
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    z-index:90;background:#1d2430;color:#fff;border-radius:11px;
+    padding:12px 18px;font-size:13px;font-weight:650;letter-spacing:-.01em;
+    box-shadow:0 12px 30px rgba(15,19,26,.28);
+    opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;
+    max-width:calc(100% - 32px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 반응형 ── */
+  @media (max-width:1024px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero h2{font-size:33px}
+  }
+  @media (max-width:860px){
+    .header-inner{flex-wrap:wrap;gap:12px 16px;padding-top:12px;padding-bottom:12px}
+    .header-tools{flex:1 1 100%;margin-left:0;max-width:none}
+    .search{max-width:none}
+    .hero-inner{grid-template-columns:1fr;gap:26px;padding-top:30px;padding-bottom:34px}
+    .hero-media{order:-1}
+    .hero-media img{aspect-ratio:16/13;object-fit:cover;object-position:center 22%}
+    .hero h2{font-size:29px}
+    .hero p.lead{font-size:14.5px}
+    .notes-inner{grid-template-columns:1fr;gap:10px}
+    .guide-inner{grid-template-columns:1fr;gap:24px}
+    .guide-media{order:-1}
+    .guide-media img{aspect-ratio:16/10;object-position:center 30%}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+    .modal-foot{flex-direction:column;align-items:stretch}
+    .modal-foot .note{max-width:none;text-align:center}
+  }
+  @media (max-width:520px){
+    .preview-bar{font-size:12px;padding:8px 12px}
+    .brand-mark{width:38px;height:38px;font-size:15px}
+    .brand-name{font-size:17.5px}
+    .hero h2{font-size:26px;letter-spacing:-.04em}
+    .catalog-head h2{font-size:21px}
+    .card-title{font-size:13.5px}
+    .card-body{padding:11px 11px 13px}
+    .guide h2{font-size:22px}
+    .m-title{font-size:18.5px}
+    .thumb svg.ico{max-width:80px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ 최상단 고정 미리보기 배너 ══ -->
+<div class="preview-bar" id="previewBar">
+  <span class="dot" aria-hidden="true"></span>
+  ⚠️ <b>샘플 스토어 미리보기</b> (오픈 준비 중 · 실제 결제 불가)
+</div>
+
+<!-- ══ 스토어 헤더 ══ -->
+<header class="store-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="부를지니마켓 홈">
+      <span class="brand-mark" aria-hidden="true">부</span>
+      <span>
+        <span class="brand-name">부를지니마켓</span>
+        <span class="brand-sub">DT 정비툴 공식 취급 <em>(예정)</em></span>
+      </span>
+    </a>
+
+    <div class="header-tools">
+      <div class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path>
+        </svg>
+        <input id="searchInput" type="search" inputmode="search" autocomplete="off"
+               placeholder="품명·품번·차종 검색 (예: 휠너트, 3018M)" aria-label="상품 검색">
+        <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="btn-notify" id="notifyBtn" type="button" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"></path>
+          <path d="M10.3 20a2 2 0 0 0 3.4 0"></path>
+        </svg>
+        알림받기 <span>(준비 중)</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ══ 히어로 ══ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          DT 정비툴 공식 취급 (예정)
+        </span>
+        <h2>내 차에 맞는 정비공구,<br><span class="accent">규격부터</span> 확인하세요</h2>
+        <p class="lead">
+          3/8인치인 줄 알고 1/2인치를 사서 반품하는 일, 생각보다 많습니다.
+          부를지니마켓은 복스·차종 규격을 상품마다 함께 표기해 헛구매를 줄입니다.
+        </p>
+
+        <div class="hero-chips">
+          <span class="chip"><span class="k">01</span>차종·복스 규격 표기</span>
+          <span class="chip"><span class="k">02</span>단품·세트 라인업</span>
+          <span class="chip"><span class="k">03</span>DT 정품 품번 확인</span>
+        </div>
+
+        <div class="ship-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 3h13v11H1z"></path><path d="M14 8h4l3 3v3h-7z"></path>
+            <circle cx="5.5" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle>
+          </svg>
+          <span>
+            <b>3만 원 이상 무료배송</b><span class="pending">예정</span><br>
+            20kg 이상(툴세트·공구대)은 화물배송으로 별도 안내 예정입니다.
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <figure>
+          <img src="assets/dt-ad-v2-smartstore.png"
+               alt="DT 정비툴 공구대 라인업 — 부를지니마켓 DT 정비툴 공식 취급"
+               width="1000" height="1000">
+          <figcaption>DT 정비툴 · Since 1987</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 안내 3단 ══ -->
+  <section class="notes">
+    <div class="wrap notes-inner">
+      <div class="note">
+        <span class="note-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"></path><path d="M3 12l9 4.5 9-4.5"></path><path d="M3 16.5 12 21l9-4.5"></path>
+          </svg>
+        </span>
+        <div><b>복스(드라이브) 규격 표기</b><p>1/4 · 3/8 · 1/2인치 — 상품마다 어느 핸들에 맞는지 먼저 확인</p></div>
+      </div>
+      <div class="note">
+        <span class="note-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17h18"></path><path d="M5 17V9l4-3h6l4 3v8"></path><circle cx="8" cy="19" r="1.6"></circle><circle cx="16" cy="19" r="1.6"></circle>
+          </svg>
+        </span>
+        <div><b>차종·작업별 특수공구</b><p>휠너트·산소센서·캘리퍼 등 차종에 맞춘 규격을 따로 모았습니다</p></div>
+      </div>
+      <div class="note">
+        <span class="note-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7 9.5 17.5 4 12"></path>
+          </svg>
+        </span>
+        <div><b>가격은 도매가 확정 후 공개</b><p>지금은 메뉴·구색 검토 단계라 금액 없이 품목만 보여드립니다</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 카탈로그 ══ -->
+  <section class="catalog wrap" aria-labelledby="catalogTitle">
+    <div class="catalog-head">
+      <h2 id="catalogTitle">상품 <span class="num" id="resultCount">14</span></h2>
+      <p class="meta"><b>도매가 확정 후 공개</b> · 품목·구성 검토용 샘플</p>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="카테고리"></nav>
+
+    <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
+
+    <div class="empty" id="empty">
+      <div class="em">조건에 맞는 상품이 없습니다</div>
+      <p>다른 키워드로 검색하거나 전체 카테고리를 확인해 보세요.</p>
+      <button type="button" id="emptyReset">전체 상품 보기</button>
+    </div>
+  </section>
+
+  <!-- ══ 규격 가이드 ══ -->
+  <section class="guide">
+    <div class="wrap guide-inner">
+      <div>
+        <h2>정비공구는 싼 것보다<br><span class="accent">맞는 게</span> 먼저입니다</h2>
+        <p>같은 21mm 너트라도 핸들이 3/8인치인지 1/2인치인지에 따라 쓰는 소켓이 달라집니다.
+          주문 전 규격 한 줄만 확인하면 반품·재구매가 크게 줄어듭니다.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>복스(드라이브) 확인</b><span>핸들·임팩에 각인된 1/4 · 3/8 · 1/2를 먼저 봅니다</span></div></li>
+          <li><span class="n">2</span><div><b>육각·12각, 길이 확인</b><span>일반 육각 볼트인지, 12각 머리인지 · 롱/세미롱 여부</span></div></li>
+          <li><span class="n">3</span><div><b>차종·작업 특수 규격 확인</b><span>휠너트, 산소센서, 캘리퍼 등은 차종별 규격이 다릅니다</span></div></li>
+        </ol>
+      </div>
+      <div class="guide-media">
+        <figure>
+          <img src="assets/dt-ad-v2-sns.png" loading="lazy"
+               alt="정비공구는 싼 것보다 맞는 게 먼저 — 차종·복스 규격 확인 안내 이미지"
+               width="1080" height="1350">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══ 푸터 ══ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">부</span>
+      <b>부를지니마켓</b>
+    </div>
+    <p class="footer-line">
+      부를지니마켓 · 사업자 등록 및 스마트스토어 개설 심사 중 · 본 페이지는 메뉴/구색 검토용 샘플입니다.
+    </p>
+    <div class="footer-links">
+      <span>가격 미정</span><span>결제 불가</span><span>DT 정비툴 취급 예정</span><span>화물배송 별도</span>
+    </div>
+    <p class="footer-copy">© 2026 부를지니마켓 (preview) — 실제 판매 정보가 아닙니다.</p>
+  </div>
+</footer>
+
+<!-- ══ 상세 모달 ══ -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <div class="modal-head">
+    <span class="path" id="mPath">카테고리</span>
+    <button class="modal-close" id="modalClose" type="button" aria-label="상세 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <h3 class="m-title" id="mTitle">상품명</h3>
+    <div class="m-sub" id="mSub"></div>
+
+    <div class="m-price">
+      <div>
+        <div class="lab">판매가</div>
+        <div class="val">도매가 확정 후 공개</div>
+      </div>
+      <div class="hint">공급 단가·마진 확인 후 표시 예정</div>
+    </div>
+
+    <div class="m-sec">
+      <h4><span class="d" aria-hidden="true"></span>규격 표기 예시 <small>샘플 표기</small></h4>
+      <table class="spec" id="mSpec"></table>
+      <p class="m-note" id="mSpecNote"></p>
+    </div>
+
+    <div class="m-sec">
+      <h4><span class="d" aria-hidden="true"></span>차종·작업 적용 예시</h4>
+      <p class="m-note" id="mVehicle" style="margin-top:0;font-size:13px;color:var(--ink-2)"></p>
+    </div>
+
+    <div class="m-sec">
+      <h4><span class="d" aria-hidden="true"></span>배송 안내</h4>
+      <div class="ship-box" id="mShip"></div>
+    </div>
+  </div>
+
+  <div class="modal-foot">
+    <button class="btn-buy" type="button" aria-disabled="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"></path>
+      </svg>
+      구매하기 (오픈 준비 중 · 결제 불가)
+    </button>
+    <span class="note">샘플 화면이며 주문·결제가 이루어지지 않습니다.</span>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ───────────── 카테고리 ───────────── */
+  var CATS = [
+    { id: "all",    name: "전체" },
+    { id: "socket", name: "소켓·라쳇 단품", supplier: "DT 자체 공급" },
+    { id: "special",name: "차종·작업 특수공구", supplier: "DT 자체 공급" },
+    { id: "set",    name: "소켓세트", supplier: "DT 자체 공급" },
+    { id: "air",    name: "에어·유압공구", supplier: "DT 자체 공급" },
+    { id: "toolset",name: "툴세트·공구대", supplier: "DT 자체 공급" },
+    { id: "consum", name: "소모품·정비잡화", supplier: "추가 공급처 보완 예정" }
+  ];
+
+  var PARCEL = { type:"parcel", title:"소형 택배", tag:"기본 배송",
+    desc:"단품·소형 세트는 일반 택배로 발송 예정입니다. 3만 원 이상 무료배송(예정), 미만 시 배송비 별도." };
+  var FREIGHT = { type:"freight", title:"화물배송", tag:"20kg 이상",
+    desc:"툴세트·공구대 등 20kg 이상 품목은 화물배송으로 별도 안내 예정입니다. 배송비·착불 여부는 오픈 시 확정." };
+
+  /* ───────────── 아이콘 ───────────── */
+  var ICONS = {
+    socket: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M12 2.6l6.1 3.5v7L12 16.6 5.9 13.1v-7L12 2.6Z"/>'
+      + '<path d="M12 6.2l3.1 1.8v3.6L12 13.4 8.9 11.6V8L12 6.2Z" opacity=".55"/>'
+      + '<path d="M9.6 16.9h4.8v4.5H9.6z" opacity=".85"/>'
+      + '<path d="M12 21.4v-4.5" opacity=".45"/></svg>',
+    special: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M3.4 15.2h17.2"/><path d="M4.9 15.2v-2.3l2.1-3.3h9.9l2.2 3.3v2.3"/>'
+      + '<path d="M7.6 9.6V7.2h8.7v2.4" opacity=".55"/>'
+      + '<circle cx="7.6" cy="17.6" r="1.6"/><circle cx="16.4" cy="17.6" r="1.6"/>'
+      + '<path d="M2.2 19.9h19.6" opacity=".4"/></svg>',
+    set: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M2.6 8.6h18.8v10.8H2.6z"/>'
+      + '<path d="M2.6 12.3h18.8" opacity=".5"/>'
+      + '<path d="M6.1 6.1l1.2-2.1 1.2 2.1-1.2 2.1zM10.8 6.1l1.2-2.1 1.2 2.1-1.2 2.1zM15.5 6.1l1.2-2.1 1.2 2.1-1.2 2.1z"/>'
+      + '<path d="M6.4 15.6h4.4M13.4 15.6h4.2" opacity=".55"/></svg>',
+    air: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M3.2 7.4h9.4v4.4H3.2z"/>'
+      + '<path d="M12.6 8.4h2.3v2.4h-2.3z" opacity=".6"/>'
+      + '<path d="M6.9 11.8h3.2v3.6H6.9z"/>'
+      + '<path d="M6.9 15.4l-1.9 5.1M9.6 15.4l1.9 5.1" opacity=".7"/>'
+      + '<path d="M16.9 6.2a5.4 5.4 0 0 1 2.4 4.4" opacity=".55"/>'
+      + '<path d="M19.4 3.6a8.8 8.8 0 0 1 3 7" opacity=".35"/></svg>',
+    toolset: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M3.6 3.6h16.8v16.8H3.6z"/>'
+      + '<path d="M3.6 8.2h16.8M3.6 12.8h16.8M3.6 17.4h16.8" opacity=".55"/>'
+      + '<path d="M9.6 6h4.8M9.6 10.6h4.8M9.6 15.2h4.8"/>'
+      + '<circle cx="6.3" cy="6" r=".72" fill="currentColor" stroke="none"/>'
+      + '<circle cx="6.3" cy="10.6" r=".72" fill="currentColor" stroke="none"/>'
+      + '<circle cx="17.7" cy="10.6" r=".72" fill="currentColor" stroke="none"/></svg>',
+    consum: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M8.4 9.2h7.2v11.2H8.4z"/>'
+      + '<path d="M9.9 9.2V6.6h4.2v2.6"/>'
+      + '<path d="M11.1 6.6V3.9h1.8v2.7" opacity=".6"/>'
+      + '<path d="M15.6 5.2h3.9" opacity=".8"/>'
+      + '<path d="M17.4 5.2l1.2 1.4" opacity=".45"/>'
+      + '<path d="M8.4 12.4h7.2M8.4 15.6h7.2" opacity=".5"/></svg>'
+  };
+
+  /* ───────────── 상품 데이터 (14종 · DT 공식몰 품목군 기준) ─────────────
+     모든 가격은 "도매가 확정 후 공개". 규격 표기는 화면 검토용 예시입니다. */
+  var PRODUCTS = [
+    {
+      id: "s1", cat: "socket", icon: "socket",
+      name: "[DT] 1/2 소켓 6각", code: "DT104835",
+      tags: ["1/2인치", "6각", "단품"],
+      keywords: "1/2 소켓 육각 단품 휠너트 복스 6각",
+      specs: [["복스(드라이브)", "1/2인치 (12.7mm)"], ["형상", "6각 (6POINT)"],
+              ["사이즈", "08mm ~ 36mm · 사이즈별 단품 선택"], ["판매 형태", "단품 · 사이즈 옵션"]],
+      specNote: "사이즈 옵션 표기는 샘플입니다. 실제 판매 사이즈·재고는 오픈 시 확정됩니다.",
+      vehicle: "휠너트(21mm 내외)·캘리퍼 브래킷 볼트처럼 토크가 큰 곳에 주로 씁니다. 국산·수입 모두 동일 규격으로 체결부 크기만 확인하면 됩니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s2", cat: "socket", icon: "socket",
+      name: "[DT] 3/8 소켓 12각 롱", code: "DT104837",
+      tags: ["3/8인치", "12각", "롱"],
+      keywords: "3/8 소켓 12각 롱 깊은 소켓",
+      specs: [["복스(드라이브)", "3/8인치 (9.5mm)"], ["형상", "12각 · 롱(깊은형)"],
+              ["사이즈", "사이즈별 단품 선택"], ["특징", "12각 머리 볼트·너트, 깊은 자리 작업"]],
+      specNote: "롱 소켓은 볼트 산 높이보다 깊은 자리에서 체결할 때 사용합니다.",
+      vehicle: "엔진룸 안쪽·서브프레임 주변처럼 공구가 깊게 들어가야 하는 12각 볼트에 사용합니다. 3/8 핸들(라쳇·복수대)과 함께 쓰는 규격입니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s3", cat: "socket", icon: "socket",
+      name: "[DT] 자동라쳇 72T 고급형", code: "DT104820",
+      tags: ["72T", "라쳇", "핸들"],
+      keywords: "자동라쳇 72T 라쳇 핸들 소켓",
+      specs: [["기어", "72T (한 바퀴 72클릭)"], ["용도", "소켓 핸들 · 좁은 공간 반복 작업"],
+              ["복스", "오픈 시 표기"], ["헤드", "리버서블(정·역회전) 방식"]],
+      specNote: "복스 규격과 헤드 각도는 샘플 표기이며 오픈 시 확정됩니다.",
+      vehicle: "차종과 무관하게 쓰는 기본 핸들입니다. 72T는 클릭 간격이 좁아 손이 덜 들어가는 좁은 공간(휠하우스 안쪽 등)에서 유리합니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s4", cat: "special", icon: "special",
+      name: "[DT] 휠너트 소켓 1/2 (벤츠/국산)", code: "DT104806 · DT104815",
+      tags: ["1/2인치", "휠너트", "차종별"],
+      keywords: "휠너트 소켓 벤츠 국산 1/2 휠 볼트",
+      specs: [["복스(드라이브)", "1/2인치 (12.7mm)"], ["적용", "휠너트 전용 소켓"],
+              ["라인업", "국산형 · 벤츠형 별도 품번"], ["표기 예", "휠너트 17 / 19 / 21mm"]],
+      specNote: "차종별 휠너트 규격은 다릅니다. 주문 전 차량 매뉴얼의 휠너트 규격을 확인하세요.",
+      vehicle: "국산 승용은 21mm 육각이 흔하고, 벤츠 등 수입차는 별도 형상의 휠너트 소켓이 필요합니다. 휠 교체·타이어 작업 전 차종을 먼저 확인하세요.",
+      ship: PARCEL
+    },
+    {
+      id: "s5", cat: "special", icon: "special",
+      name: "[DT] 1/2 산소센서 소켓 24mm / 85L", code: "DT104963 · G-003184",
+      tags: ["1/2인치", "산소센서", "24mm"],
+      keywords: "산소센서 소켓 O2 센서 24mm 85L 22mm",
+      specs: [["복스(드라이브)", "1/2인치 (12.7mm)"], ["규격", "24mm 슬롯형 / 85L 22mm형"],
+              ["형태", "센서 배선 홈이 있는 슬롯형"], ["작업", "산소센서(O2 센서) 탈착"]],
+      specNote: "24mm와 85L(22mm)은 서로 다른 규격입니다. 차종별 실제 규격을 확인한 뒤 선택하세요.",
+      vehicle: "배기 매니폴드·다운파이프의 산소센서는 차종마다 규격이 다릅니다. 슬롯형이라 배선을 손상시키지 않고 풀 수 있습니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s6", cat: "special", icon: "special",
+      name: "[DT] 마이티 전용 캘리퍼 소켓", code: "G-003199",
+      tags: ["캘리퍼", "브레이크", "마이티 전용"],
+      keywords: "마이티 캘리퍼 소켓 브레이크 피스톤 디스크",
+      specs: [["용도", "브레이크 캘리퍼 피스톤 작업"], ["연결", "마이티(유압식) 전용"],
+              ["적용", "디스크 브레이크 캘리퍼"], ["비고", "차종별 캘리퍼 형상 확인 필요"]],
+      specNote: "마이티 본체와 함께 사용하는 전용 어댑터입니다. 단독 사용은 되지 않습니다.",
+      vehicle: "브레이크 패드 교체 시 캘리퍼 피스톤을 되돌릴 때 씁니다. 후륜 전자식 캘리퍼 차량은 별도 진단 절차가 필요합니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s7", cat: "special", icon: "special",
+      name: "[DT] 휠락 스크류 소켓 (아이오닉 9)", code: "G-003229",
+      tags: ["1/2인치", "아이오닉9", "휠락"],
+      keywords: "아이오닉9 휠락 스크류 소켓 현대 전기차",
+      specs: [["복스(드라이브)", "1/2인치 (12.7mm)"], ["적용 차종", "아이오닉 9 (예정 표기)"],
+              ["용도", "휠락(도난방지) 스크류 탈착"], ["비고", "차종별 전용 규격"]],
+      specNote: "특정 차종 전용 규격입니다. 다른 차종에는 맞지 않으니 차량을 확인하고 선택하세요.",
+      vehicle: "아이오닉 9 등 일부 차종은 일반 육각이 아닌 전용 휠락 스크류를 사용합니다. 타이어 교체·휠 교환 전 반드시 차종을 확인하세요.",
+      ship: PARCEL
+    },
+    {
+      id: "s8", cat: "set", icon: "set",
+      name: "[DT] 3/8 소켓세트 18PCS (3018M)", code: "3018M",
+      tags: ["3/8인치", "18PCS", "세트"],
+      keywords: "3/8 소켓세트 18피스 3018M 세트",
+      specs: [["복스(드라이브)", "3/8인치 (9.5mm)"],
+              ["소켓", "6 · 7 · 8 · 10 · 11 · 12 · 13 · 14 · 15 · 16 · 17 · 19 · 21mm (13PCS)"],
+              ["액세서리", "연결대 6, 복수대 200mm, 라쳇, 유니버설조인트, 플러그소켓 (5PCS)"],
+              ["구성", "총 18PCS"]],
+      specNote: "구성은 DT 공식몰 표기 기준입니다. 실제 공급 구성은 오픈 시 재확인합니다.",
+      vehicle: "3/8 규격은 승용차 정비에서 가장 손이 많이 가는 사이즈입니다. 6~21mm를 한 세트로 커버해 실내·엔진룸 소형 볼트 작업에 적합합니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s9", cat: "set", icon: "set",
+      name: "[DT] 1/2 소켓 6각 세트 25PCS", code: "G-003209",
+      tags: ["1/2인치", "25PCS", "세트"],
+      keywords: "1/2 소켓 세트 25피스 육각 레일 세트",
+      specs: [["복스(드라이브)", "1/2인치 (12.7mm)"], ["구성", "6각 소켓 25PCS"],
+              ["사이즈", "08mm ~ 32mm (1mm 단위 구성 예시)"], ["보관", "레일 타입 정리"]],
+      specNote: "사이즈 범위는 샘플 표기입니다. 실제 구성 사이즈는 오픈 시 확정해 표시합니다.",
+      vehicle: "휠너트·서스펜션·브레이크처럼 토크가 큰 볼트를 한 번에 커버하는 기본 세트입니다. 1/2 핸들과 함께 쓰는 규격입니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s10", cat: "air", icon: "air",
+      name: "[DT] 1/2인치 에어임팩렌치 DT2135SPC", code: "DT2135SPC",
+      tags: ["1/2인치", "에어", "임팩"],
+      keywords: "에어임팩렌치 1/2 임팩 에어공구 DT2135SPC",
+      specs: [["복스(드라이브)", "1/2인치 (12.7mm)"], ["구동", "에어(컴프레서) 방식"],
+              ["용도", "휠너트·대형 볼트 고토크 체결"], ["비고", "에어 호스·컴프레서 별도"]],
+      specNote: "토크·소음 수치는 오픈 시 제조사 표기로 확정합니다.",
+      vehicle: "휠너트 4~5개를 빠르게 풀고 조일 때 쓰는 장비입니다. 마지막 조임은 토크렌치로 마무리하는 것을 권합니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s11", cat: "air", icon: "air",
+      name: "[DT] 3/8인치 에어라쳇렌치 DT1033P", code: "DT1033P",
+      tags: ["3/8인치", "에어", "라쳇"],
+      keywords: "에어라쳇 3/8 에어공구 라쳇렌치 DT1033P",
+      specs: [["복스(드라이브)", "3/8인치 (9.5mm)"], ["구동", "에어(컴프레서) 방식"],
+              ["용도", "좁은 공간 반복 체결"], ["비고", "에어 호스·컴프레서 별도"]],
+      specNote: "에어 소모량·토크는 오픈 시 제조사 표기로 확정합니다.",
+      vehicle: "엔진룸 안쪽·하부처럼 손이 잘 안 들어가는 곳에서 볼트를 연속으로 풀 때 유용합니다. 임팩보다 토크가 낮아 소형 볼트 작업에 씁니다.",
+      ship: PARCEL
+    },
+    {
+      id: "s12", cat: "toolset", icon: "toolset",
+      name: "[DT] AU874 정비기본 툴세트 5단 270P", code: "DT104953",
+      tags: ["270P", "5단", "툴세트"],
+      keywords: "AU874 툴세트 270P 5단 정비기본 공구세트",
+      specs: [["구성", "정비기본 툴세트 5단 · 270P"], ["수납", "5단 공구대(캐비닛)"],
+              ["용도", "정비 전반 기본 공구 일괄 구성"], ["비고", "구성 품목은 오픈 시 상세 표기"]],
+      specNote: "구성 품목·단수 표기는 샘플이며, 실제 공급 구성은 오픈 시 확정됩니다.",
+      vehicle: "공구를 처음 갖추는 정비소·개인 작업용 기본 세트입니다. 소켓·렌치·드라이버 등 기본기를 한 번에 구성할 때 적합합니다.",
+      ship: FREIGHT
+    },
+    {
+      id: "s13", cat: "toolset", icon: "toolset",
+      name: "MATE 3200 공구대 (툴 카트)", code: "MATE3200",
+      tags: ["공구대", "툴카트", "이동식"],
+      keywords: "MATE3200 공구대 툴카트 이동식 공구함",
+      specs: [["형태", "이동식 공구대(툴 카트)"], ["색상", "레드 · 블랙 라인업"],
+              ["용도", "공구 정리·현장 이동"], ["비고", "무게·치수는 오픈 시 표기"]],
+      specNote: "제품 이미지는 홍보용 배너 이미지이며, 실제 상품 사진은 오픈 시 등록합니다.",
+      vehicle: "차량 1대를 맡아 작업하는 개인 정비공·소규모 공업사에서 공구를 한 곳에 모아 이동할 때 씁니다. 차종과 무관한 수납 장비입니다.",
+      ship: FREIGHT
+    },
+    {
+      id: "s14", cat: "consum", icon: "consum",
+      name: "브레이크 클리너·장갑 등 소모품 패키지", code: "공급처 확인 중",
+      badge: "추가 공급처 보완 예정",
+      tags: ["소모품", "패키지", "보완 예정"],
+      keywords: "브레이크 클리너 장갑 소모품 패키지 정비잡화",
+      specs: [["구성(안)", "브레이크 클리너 · 작업 장갑 · 마스킹 테이프 등"],
+              ["공급", "추가 공급처 보완 예정"], ["판매 형태(안)", "묶음 패키지"],
+              ["상태", "품목·단가 검토 중"]],
+      specNote: "구성안은 검토 단계입니다. 공급처가 확정되면 품목·용량·수량을 다시 안내합니다.",
+      vehicle: "브레이크 작업 전 파트 클리너로 기름때를 제거하고, 장갑·테이프로 주변을 보호할 때 쓰는 소모품 묶음입니다.",
+      ship: PARCEL
+    }
+  ];
+
+  /* ───────────── 유틸 ───────────── */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var grid = $("#grid");
+  var tabsEl = $("#tabs");
+  var emptyEl = $("#empty");
+  var countEl = $("#resultCount");
+  var searchInput = $("#searchInput");
+  var searchBox = $("#searchBox");
+  var searchClear = $("#searchClear");
+  var modal = $("#modal");
+  var toastEl = $("#toast");
+  var toastTimer = null;
+
+  function catOf(id) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+    return CATS[0];
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 2400);
+  }
+
+  /* ───────────── 상태 ───────────── */
+  var state = { cat: "all", q: "" };
+
+  /* ───────────── 카테고리 탭 ───────────── */
+  function buildTabs() {
+    tabsEl.innerHTML = CATS.map(function (c) {
+      var n = c.id === "all" ? PRODUCTS.length
+        : PRODUCTS.filter(function (p) { return p.cat === c.id; }).length;
+      var warn = c.supplier && c.supplier.indexOf("보완") > -1 ? '<span class="warn">보완 예정</span>' : "";
+      return '<button class="tab" type="button" role="tab" data-cat="' + c.id + '"'
+        + ' aria-selected="' + (state.cat === c.id) + '" title="' + esc(c.supplier || c.name) + '">'
+        + esc(c.name) + warn + '<span class="cnt">' + n + '</span></button>';
+    }).join("");
+  }
+
+  tabsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab");
+    if (!btn) return;
+    state.cat = btn.getAttribute("data-cat");
+    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function (b) {
+      b.setAttribute("aria-selected", String(b.getAttribute("data-cat") === state.cat));
+    });
+    if (state.cat !== "all") btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    render();
+  });
+
+  /* ───────────── 상품 카드 ───────────── */
+  function cardHtml(p) {
+    var cat = catOf(p.cat);
+    var badge = p.badge
+      ? '<span class="badge soft">' + esc(p.badge) + "</span>"
+      : '<span class="badge">' + esc(cat.supplier || "DT 자체 공급") + "</span>";
+    var tags = p.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+    return '<button class="card" type="button" data-id="' + esc(p.id) + '" aria-haspopup="dialog">'
+      + '<span class="thumb">' + badge + (ICONS[p.icon] || ICONS.socket) + "</span>"
+      + '<span class="card-body">'
+      + '<span class="card-cat">' + esc(cat.name) + "</span>"
+      + '<span class="card-title">' + esc(p.name) + "</span>"
+      + '<span class="card-code">품번 ' + esc(p.code) + "</span>"
+      + '<span class="card-tags">' + tags + "</span>"
+      + '<span class="card-price">'
+      + '<span class="val">도매가 확정 후 공개</span>'
+      + '<span class="go">상세 보기'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>'
+      + "</span></span></span></button>";
+  }
+
+  function visible() {
+    var q = state.q.trim().toLowerCase();
+    return PRODUCTS.filter(function (p) {
+      if (state.cat !== "all" && p.cat !== state.cat) return false;
+      if (!q) return true;
+      var hay = [p.name, p.code, p.keywords, catOf(p.cat).name].join(" ").toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+  }
+
+  function render() {
+    var list = visible();
+    grid.innerHTML = list.map(cardHtml).join("");
+    countEl.textContent = list.length;
+    var none = list.length === 0;
+    emptyEl.classList.toggle("on", none);
+    grid.style.display = none ? "none" : "";
+  }
+
+  grid.addEventListener("click", function (e) {
+    var card = e.target.closest(".card");
+    if (!card) return;
+    openDetail(card.getAttribute("data-id"));
+  });
+
+  /* ───────────── 검색 ───────────── */
+  var searchRAF = null;
+  searchInput.addEventListener("input", function () {
+    state.q = searchInput.value;
+    searchBox.classList.toggle("has-value", searchInput.value.length > 0);
+    if (searchRAF) cancelAnimationFrame(searchRAF);
+    searchRAF = requestAnimationFrame(render);
+  });
+  searchClear.addEventListener("click", function () {
+    searchInput.value = "";
+    state.q = "";
+    searchBox.classList.remove("has-value");
+    searchInput.focus();
+    render();
+  });
+  searchInput.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && searchInput.value) {
+      e.preventDefault();
+      searchClear.click();
+    }
+  });
+  $("#emptyReset").addEventListener("click", function () {
+    searchInput.value = ""; state.q = ""; state.cat = "all";
+    searchBox.classList.remove("has-value");
+    buildTabs(); render();
+  });
+
+  /* ───────────── 알림받기 (준비 중) ───────────── */
+  $("#notifyBtn").addEventListener("click", function () {
+    toast("알림받기는 오픈 준비 중입니다. 정식 오픈 때 안내드릴게요.");
+  });
+
+  /* ───────────── 상세 모달 ───────────── */
+  function shipHtml(p) {
+    var rows = [PARCEL, FREIGHT];
+    return rows.map(function (s) {
+      var on = s.type === p.ship.type ? " active" : "";
+      var pill = s.type === p.ship.type ? '<span class="pill">이 상품</span>' : '<span class="pill">참고</span>';
+      var ic = s.type === "parcel"
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v11H1z"/><path d="M14 8h4l3 3v3h-7z"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v9H2z"/><path d="M14 9h4l4 4v2h-8z"/><circle cx="6" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></svg>';
+      return '<div class="ship-row' + on + '"><span class="ic">' + ic + "</span><div>"
+        + "<b>" + s.title + " " + pill + "</b><p>" + s.desc + "</p></div></div>";
+    }).join("");
+  }
+
+  function openDetail(id) {
+    var p = null;
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) { p = PRODUCTS[i]; break; }
+    if (!p) return;
+    var cat = catOf(p.cat);
+
+    $("#mPath").textContent = "부를지니마켓  ›  " + cat.name;
+    $("#mTitle").textContent = p.name;
+
+    var sub = '<span class="m-code">품번 ' + esc(p.code) + "</span>";
+    if (p.badge) sub += '<span class="m-badge soft">' + esc(p.badge) + "</span>";
+    else if (cat.supplier) sub += '<span class="m-badge">' + esc(cat.supplier) + "</span>";
+    p.tags.forEach(function (t) { sub += '<span class="tag">' + esc(t) + "</span>"; });
+    $("#mSub").innerHTML = sub;
+
+    $("#mSpec").innerHTML = p.specs.map(function (row) {
+      return "<tr><th>" + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td></tr>";
+    }).join("");
+    $("#mSpecNote").textContent = "※ " + p.specNote;
+    $("#mVehicle").textContent = p.vehicle;
+    $("#mShip").innerHTML = shipHtml(p);
+
+    if (typeof modal.showModal === "function") modal.showModal();
+    else modal.setAttribute("open", "");
+    document.body.classList.add("is-locked");
+  }
+
+  function closeModal() {
+    if (typeof modal.close === "function" && modal.open) modal.close();
+    else modal.removeAttribute("open");
+    document.body.classList.remove("is-locked");
+  }
+  $("#modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal(); /* 바깥(백드롭) 클릭 */
+  });
+  modal.addEventListener("close", function () { document.body.classList.remove("is-locked"); });
+
+  /* ───────────── 배너 높이 → 헤더 sticky 오프셋 ───────────── */
+  function syncBarHeight() {
+    var bar = $("#previewBar");
+    if (bar) document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px");
+  }
+
+  /* ───────────── 초기화 ───────────── */
+  buildTabs();
+  render();
+  syncBarHeight();
+  if (window.ResizeObserver) new ResizeObserver(syncBarHeight).observe($("#previewBar"));
+  else window.addEventListener("resize", syncBarHeight);
+})();
+</script>
+</body>
+</html>
