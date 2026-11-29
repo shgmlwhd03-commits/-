@@ -430,7 +430,7 @@
   .btn-buy svg{width:17px;height:17px}
   .modal-foot .note{
     font-size:11px;color:var(--ink-3);letter-spacing:0;padding:0;background:none;border:0;
-    display:block;max-width:44%;line-height:1.45;
+    display:block;flex:0 1 44%;min-width:0;line-height:1.45;word-break:keep-all;
   }
 
   /* ── 토스트 ── */
@@ -986,13 +986,17 @@
   tabsEl.addEventListener("click", function (e) {
     var btn = e.target.closest(".tab");
     if (!btn) return;
-    state.cat = btn.getAttribute("data-cat");
-    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function (b) {
-      b.setAttribute("aria-selected", String(b.getAttribute("data-cat") === state.cat));
-    });
+    setTab(btn.getAttribute("data-cat"));
     if (state.cat !== "all") btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     render();
   });
+
+  function setTab(id) {
+    state.cat = id;
+    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function (b) {
+      b.setAttribute("aria-selected", String(b.getAttribute("data-cat") === state.cat));
+    });
+  }
 
   /* ───────────── 상품 카드 ───────────── */
   function cardHtml(p) {
@@ -1044,6 +1048,8 @@
   var searchRAF = null;
   searchInput.addEventListener("input", function () {
     state.q = searchInput.value;
+    /* 검색어를 넣으면 선택된 카테고리 때문에 결과가 가려지지 않도록 전체로 돌린다 */
+    if (state.q.trim() && state.cat !== "all") setTab("all");
     searchBox.classList.toggle("has-value", searchInput.value.length > 0);
     if (searchRAF) cancelAnimationFrame(searchRAF);
     searchRAF = requestAnimationFrame(render);
