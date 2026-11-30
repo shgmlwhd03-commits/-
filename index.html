@@ -3003,9 +3003,9 @@
   }
   /* 방 이름 머리글은 말풍선보다 위에 두어 절대 가려지지 않게 한다 */
   .room-head { position: relative; z-index: 3; }
-  /* 방이 4개인 층(4F 등)은 폭이 좁아 말풍선이 두 줄이 되므로, 무대 위쪽에 자리를 비워
+  /* 방이 3~4개인 층(4F·5F 등)은 폭이 좁아 말풍선이 두 줄이 되므로, 무대 위쪽에 자리를 비워
      말풍선이 방 이름 머리글을 덮지 않게 한다 */
-  .rooms.four .room-stage { padding-top: 28px; min-height: 126px; }
+  .rooms.four .room-stage, .rooms.three .room-stage { padding-top: 28px; min-height: 126px; }
 </style>
 </head>
 <body>
