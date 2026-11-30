@@ -35,8 +35,8 @@ const rooms = [
     say: "최종 확인·발행 클릭만 합니다!", foot: "부총괄 · 최종 확인·실제 발행/비공개 클릭 + 교차검토",
     task: "최종 확인 · 실제 발행 클릭 · 교차검토", taskState: "work",
     issue: "검토할 건이 있어요!",
-    guide: "부총괄(해병이)은 데일리 머니리포트·영문 여행 블로그·쿠팡파트너스를 운영하고 관리자(뮤즈)와 교차검토합니다. 2026-11-30 저녁 대표님 통보로 크레딧이 소진되어, 데일리 머니리포트 정기 발행·영문 여행·@daily.moneynote 운영은 복구 시까지 총괄(투덜이)과 관리자실(뮤즈·큐)이 수평전개로 이어받습니다. 남아 있는 숏츠 v5 완성본과 「가정 셀프 수리 4종 비교」 초안은 대표님 검수·승인 대기입니다.",
-    state: "idle", ticker: "크레딧 소진(11-30 저녁 대표님 통보) · 숏츠 v5(좌측 반바퀴 회전 대열 · 44.7초) 완성 → 대표님 검수 대기 · 미완료 건 총괄·관리자실 인계", updated: "21:00"
+    guide: "부총괄(해병이)은 데일리 머니리포트·영문 여행 블로그·쿠팡파트너스를 운영하고 관리자(뮤즈)와 교차검토합니다. 2026-12-01 04:06 크레딧 복구를 확인해 정기 루틴을 다시 직접 운영합니다(복구 전 인계분은 12-01부터 원복). 숏츠 v5 완성본과 「가정 셀프 수리 4종 비교」 초안은 대표님 검수·승인 대기입니다.",
+    state: "working", ticker: "크레딧 복구(12-01 04:06 확인) · 정상 가동 — 숏츠 v5(좌측 반바퀴 회전 대열 · 44.7초) 완성 → 대표님 검수 대기 · 「가정 셀프 수리 4종 비교」 초안 결재 대기", updated: "06:20"
   },
   {
     id: "director_subaki", floor: "f6", zone: "direct", tag: "위탁", director: true,
@@ -95,11 +95,11 @@ const rooms = [
   {
     id: "invest_sp500", floor: "f5", zone: "direct", tag: "해병이",
     title: "📈 미국 S&P500 적립투자부", worker: "📈", name: "오적립 주임",
-    say: "공개 시세만 보고 있어요!", foot: "실시간 공개 시세(계좌 연동 없음) · 적립 내역 비공개",
-    task: "공개 시세만 표시(적립 내역 비공개)", taskState: "work",
+    say: "공개 시세랑 내 평단 보고 있어요!", foot: "공개 시세 + 내 평단(1주) · 수량·평가금액 비공개",
+    task: "공개 시세·내 평단 표시(수량·평가금액 비공개)", taskState: "work",
     issue: "",
-    guide: "매주 월요일 09:05 적립 알림을 보냅니다. 캐릭터를 누르면 공개 시세(현재가·전일 대비 등락률·장중/장마감)가 60초마다 갱신되는 주식창이 열립니다. 적립 수량·평단·평가금액·평가손익 같은 개인 보유 내역은 공개 화면에 표시하지 않습니다(내부 장부에만 기록). 계좌·증권사 연동은 하지 않고, 주문·체결은 대표님이 직접 합니다.",
-    state: "working", ticker: "TIGER 미국S&P500(360750) 공개 시세만 표시 · 보유 수량·평단·평가금액은 공개 화면에 싣지 않음(비공개 동기화) · 매주 월요일 적립은 대표님 직접", updated: "21:00"
+    guide: "매주 월요일 09:05 적립 알림을 보냅니다. 캐릭터를 누르면 공개 시세(현재가·전일 대비 등락률·장중/장마감)가 60초마다 갱신되는 주식창이 열립니다. 주식창에는 1주 평단(23,796원 · 11-30 기준)과 현재가 대비 차이(원·%)만 표시하고, 보유 수량·매수 원금·평가금액·평가손익은 공개 화면에 싣지 않습니다(내부 장부에만 기록). 계좌·증권사 연동은 하지 않고, 주문·체결은 대표님이 직접 합니다.",
+    state: "working", ticker: "TIGER 미국S&P500(360750) 공개 시세 + 내 평단 23,796원 표시 · 보유 수량·매수 원금·평가금액은 비공개(내부 장부) · 매주 월요일 적립은 대표님 직접", updated: "06:20"
   },
   {
     id: "tistory", floor: "f4", zone: "partner", tag: "투덜이",
@@ -113,11 +113,11 @@ const rooms = [
   {
     id: "haebyeongi_adsense", floor: "f4", zone: "direct", tag: "해병이",
     title: "📚 데일리 머니리포트팀", worker: "🧑‍🚀", name: "해병이 팀장",
-    say: "11시 정보글 올렸어요!", foot: "데일리 머니리포트 · 크레딧 소진으로 관리자실 인계",
-    task: "크레딧 소진 · 인계", taskState: "wait",
+    say: "11시 정보글 올렸어요!", foot: "데일리 머니리포트 · 정상 가동(크레딧 복구 12-01)",
+    task: "정기 운영 재개 · 결재 대기", taskState: "work",
     issue: "발행 승인 대기!",
-    guide: "daily-money-note.tistory.com 돈·세금 고단가 정보글 팀입니다. 고향사랑기부제 /12를 발행·보완했고 애드센스는 '준비중'입니다. 2026-11-30 저녁 해병이 크레딧 소진으로 11:00 정기 발행은 총괄·관리자실이 이어받았고, 「가정 셀프 수리 4종 비교」 초안은 발행 승인을 기다립니다. 발행 전 팩트·출처·저작권 검수는 총괄이 확인합니다.",
-    state: "idle", ticker: "고향사랑기부제 /12 발행 유지 · 해병이 크레딧 소진(11-30) → 11:00 정보글·영문·@daily.moneynote는 총괄·관리자실 인계 · 「가정 셀프 수리 4종 비교」 초안 결재 대기", updated: "21:00"
+    guide: "daily-money-note.tistory.com 돈·세금 고단가 정보글 팀입니다. 고향사랑기부제 /12를 발행·보완했고 애드센스는 '준비중'입니다. 2026-12-01 크레딧이 복구되어 11:00 정기 발행을 다시 직접 맡아 진행하고, 「가정 셀프 수리 4종 비교」 초안은 발행 승인을 기다립니다. 발행 전 팩트·출처·저작권 검수는 총괄이 확인합니다.",
+    state: "working", ticker: "고향사랑기부제 /12 발행 유지 · 크레딧 복구(12-01) → 11:00 정보글 정기 운영 재개 · 「가정 셀프 수리 4종 비교」 초안 결재 대기", updated: "06:20"
   },
   {
     id: "travel", floor: "f4", zone: "direct", tag: "해병이",
@@ -125,7 +125,7 @@ const rooms = [
     say: "영문 3편 색인 완료!", foot: "Korea Travel Note · 영문 애드센스",
     task: "서울 글 표 보완 승인 대기", taskState: "wait",
     issue: "표 배치 보완 승인 대기!",
-    guide: "영문 여행 블로그(koreatravelnote2026)로 해외 검색 유입과 애드센스 수익을 노립니다. 11-30 운영을 재개했고 3편 추가 발행·색인 요청분은 그대로 유지되며, 서울 글 모바일 표 배치 보완만 승인을 기다립니다. 해병이 크레딧 소진으로 다음 영문 글 발행은 관리자실이 이어받습니다.",
+    guide: "영문 여행 블로그(koreatravelnote2026)로 해외 검색 유입과 애드센스 수익을 노립니다. 11-30 운영을 재개했고 3편 추가 발행·색인 요청분은 그대로 유지되며, 서울 글 모바일 표 배치 보완만 승인을 기다립니다. 12-01 크레딧 복구로 다음 영문 글 발행도 부총괄(해병이)이 직접 이어갑니다.",
     state: "idle", ticker: "영문 여행 블로그 운영 재개(11-30) · 3편 추가 발행·색인 유지 · 서울 글 모바일 표 배치 보완은 대표님 승인 대기", updated: "21:00"
   },
   {
@@ -2394,8 +2394,15 @@ function renderPrizePanel(id) {
 /* 대표님 계좌·증권사 API는 연결하지 않는다. 공개 시세만 읽어 현재가·등락률·평가손익·장 상태를 보여 준다. */
 const STOCK = {
   code: "360750", name: "TIGER 미국S&P500", fallback: 23755,
+  /* 1주 평단(평균 매수단가). 화면에는 이 값과 현재가 차이만 보여 주고, 보유 수량·매수 원금·
+     평가금액·평가손익은 공개하지 않는다(내부 장부 전용). status.json invest_sp500.avgPriceKrw가 있으면 그 값을 쓴다. */
+  avgFallback: 23796,
   quote: null, at: 0, state: "idle", err: "", busy: false, timer: null
 };
+function stockAvgPrice() {
+  const v = STATUS && STATUS.invest_sp500 && Number(STATUS.invest_sp500.avgPriceKrw);
+  return Number.isFinite(v) && v > 0 ? v : STOCK.avgFallback;
+}
 const STOCK_API = "https://polling.finance.naver.com/api/realtime/domestic/stock/" + STOCK.code;
 /* 브라우저에서 공개 시세를 읽기 위한 공개 경로 — 계좌·로그인 정보는 어디에도 보내지 않는다 */
 const STOCK_ROUTES = [
@@ -2520,11 +2527,17 @@ function renderStockPanel() {
   const ageTxt = q ? (age < 60 ? age + "초 전" : Math.round(age / 60) + "분 전") : "";
   const range = (q && q.high && q.low && q.high > q.low) ? Math.min(100, Math.max(0, ((price - q.low) / (q.high - q.low)) * 100)) : null;
   const statusTxt = STOCK.state === "live" ? "실시간 수신" : STOCK.state === "loading" ? "수신 중…" : STOCK.state === "stale" ? "마지막 값 유지(수신 지연)" : "수신 실패";
+  /* 내 평단: 1주당 평단과 현재가 차이만 보여 준다(수량·원금·평가금액·손익은 비공개) */
+  const avg = stockAvgPrice();
+  const gap = price - avg;
+  const gapPct = avg ? (gap / avg) * 100 : 0;
+  const gapDir = gap > 0 ? "up" : gap < 0 ? "down" : "flat";
+  const gapSign = gap > 0 ? "+" : gap < 0 ? "-" : "";
   const detail = q
     ? `<div class="sp-ohlc"><span>시가 <b>${fmtNum(q.open)}</b></span><span>고가 <b>${fmtNum(q.high)}</b></span><span>저가 <b>${fmtNum(q.low)}</b></span><span>거래량 <b>${fmtNum(q.volume)}</b></span></div>`
       + (range !== null ? `<div class="sp-range" title="오늘 저가~고가 범위에서 현재가 위치"><span class="sp-range-bar"><i style="left:${range.toFixed(1)}%"></i></span><span class="sp-range-lb">저 ${fmtNum(q.low)} · 고 ${fmtNum(q.high)}</span></div>` : "")
     : `<p class="sp-note">${STOCK.state === "loading" ? "공개 시세를 받아오는 중입니다." : "공개 시세를 받지 못해 최근 실체결 기준가(11/20 · 23,755원)로 표시합니다."}${STOCK.err ? `<br><small>${esc(STOCK.err)}</small>` : ""}</p>`;
-  return `<section class="stock-panel live" aria-label="실시간 공개 시세(보유 내역 비공개)">
+  return `<section class="stock-panel live" aria-label="실시간 공개 시세와 내 평단 대비">
     <div class="sp-head">
       <h3>📈 <b>${esc(q ? q.name : STOCK.name)}</b> <span class="sp-code">${STOCK.code}</span></h3>
       <span class="sp-mkt ${mkt.on ? "on" : "off"}">${mkt.on ? "● " + mkt.txt : "○ " + mkt.txt}</span>
@@ -2536,14 +2549,15 @@ function renderStockPanel() {
     <div class="sp-vs">전일 종가 ${q ? fmtNum(price - change) : "—"} 대비 · ${statusTxt} ${stamp ? "· " + esc(stamp) + " (" + ageTxt + ")" : ""}</div>
     ${detail}
     <div class="sp-mine">
-      <span class="sp-mine-h">🔒 적립 수량·평단·평가금액은 공개 화면에 표시하지 않습니다</span>
-      <span>적립 내역은 내부 장부에만 기록하며, 이 화면은 공개 시세 전용입니다</span>
+      <span class="sp-mine-h" title="1주 평균 매수단가(11-30 기준)">📊 내 평단 <b>${fmtNum(avg)}원</b></span>
+      <span class="sp-pnl ${gapDir}" title="현재가 − 내 평단">평단 대비 ${gapSign}${fmtNum(Math.abs(Math.round(gap)))}원 (${gapSign}${Math.abs(gapPct).toFixed(2)}%)</span>
+      <span>보유 수량·매수 원금·평가금액·평가손익·계좌는 공개하지 않습니다(내부 장부)</span>
     </div>
     <div class="sp-foot">
       <span class="sp-src">${q ? "출처 " + esc(q.source) + " 공개 시세" : "출처 최근 실체결 기준가"} · 다음 적립 ${stockNextMonday()}(월) 09:05</span>
       <button type="button" class="sp-refresh" id="sp-refresh" onclick="stockRefresh(true)" title="지금 공개 시세를 다시 받아옵니다">⟳ 새로고침</button>
     </div>
-    <small>계좌·증권사 연동 없음 · 공개 데이터만 표시 · 보유·평단·평가금액 비공개 · 60초마다 자동 갱신 · 주문·체결은 대표님이 직접</small>
+    <small>계좌·증권사 연동 없음 · 공개 시세 + 내 평단(1주)만 표시 · 수량·평가금액·평가손익 비공개 · 60초마다 자동 갱신 · 주문·체결은 대표님이 직접</small>
   </section>`;
 }
 
@@ -2557,10 +2571,15 @@ function paintStockBoard() {
     const arrow = q.change > 0 ? "▲" : q.change < 0 ? "▼" : "–";
     const mkt = stockMarketState(q);
     const k = kstNow();
-    setBoardText("invest_sp500", `📈 ${STOCK.name} ${fmtNum(q.price)}원 ${arrow}${fmtNum(Math.abs(q.change))}(${q.ratio > 0 ? "+" : ""}${Number(q.ratio).toFixed(2)}%) · ${mkt.on ? "장중" : "장마감"} · 공개 시세 ${k.hh}:${k.mm}:${k.ss}`, k.hh + ":" + k.mm, mkt.on ? "working" : "idle");
-    if (chip) chip.lastChild.textContent = `${fmtNum(q.price)}원 ${arrow}${Number(q.ratio).toFixed(2)}% · ${mkt.on ? "장중" : "장마감"}`;
+    const avg = stockAvgPrice();
+    const gap = q.price - avg;
+    const gapPct = avg ? (gap / avg) * 100 : 0;
+    const gSign = gap > 0 ? "+" : gap < 0 ? "-" : "";
+    const gapTxt = `내 평단 ${fmtNum(avg)}원 대비 ${gSign}${fmtNum(Math.abs(Math.round(gap)))}원(${gSign}${Math.abs(gapPct).toFixed(2)}%)`;
+    setBoardText("invest_sp500", `📈 ${STOCK.name} ${fmtNum(q.price)}원 ${arrow}${fmtNum(Math.abs(q.change))}(${q.ratio > 0 ? "+" : ""}${Number(q.ratio).toFixed(2)}%) · ${gapTxt} · ${mkt.on ? "장중" : "장마감"} · 공개 시세 ${k.hh}:${k.mm}:${k.ss}`, k.hh + ":" + k.mm, mkt.on ? "working" : "idle");
+    if (chip) chip.lastChild.textContent = `${fmtNum(q.price)}원 ${arrow}${Number(q.ratio).toFixed(2)}% · 평단 ${fmtNum(avg)}원`;
   } else {
-    if (chip) chip.lastChild.textContent = STOCK.state === "loading" ? "공개 시세 수신 중" : "실시간 시세 수신 대기";
+    if (chip) chip.lastChild.textContent = STOCK.state === "loading" ? "공개 시세 수신 중" : `실시간 시세 대기 · 평단 ${fmtNum(stockAvgPrice())}원`;
   }
 }
 

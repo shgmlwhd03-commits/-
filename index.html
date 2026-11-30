@@ -2982,6 +2982,30 @@
     .gd-item { font-size: 9.5px; }
     .gd-item b { font-size: 10px; }
   }
+
+  /* ===== 2026-12-01 수정: 층 업무표시(전광판·현재 업무 칩) 가림 해결 =====
+     일러스트 층은 방 높이가 aspect-ratio(고정 비율)로 정해져 있어, 화면 폭이 좁아지면
+     (휴대폰·태블릿·창 축소) 방 카드 내용이 층 상자를 넘쳐 다음 층 머리글에 덮였습니다.
+     층 높이를 내용에 맞춰 늘려 어떤 폭에서도 잘리지 않게 합니다. */
+  #floor-f8 .rooms:not(.desk-rooms),
+  #floor-f6 .rooms:not(.desk-rooms),
+  #floor-f5 .rooms:not(.desk-rooms),
+  #floor-f4 .rooms:not(.desk-rooms),
+  #floor-f3 .rooms:not(.desk-rooms),
+  #floor-f2 .rooms:not(.desk-rooms),
+  #floor-f1 .rooms:not(.desk-rooms),
+  #floor-b1 .rooms:not(.desk-rooms) {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 150px;
+    background-size: cover;
+    background-position: center bottom;
+  }
+  /* 방 이름 머리글은 말풍선보다 위에 두어 절대 가려지지 않게 한다 */
+  .room-head { position: relative; z-index: 3; }
+  /* 방이 4개인 층(4F 등)은 폭이 좁아 말풍선이 두 줄이 되므로, 무대 위쪽에 자리를 비워
+     말풍선이 방 이름 머리글을 덮지 않게 한다 */
+  .rooms.four .room-stage { padding-top: 28px; min-height: 126px; }
 </style>
 </head>
 <body>
@@ -3195,6 +3219,6 @@
 <script src="red-read.js"></script>
 <script src="decision-guard.js?v=16a015885d8b"></script>
 <div id="runtime-load-error" role="alert" hidden style="position:fixed;top:8px;left:8px;right:8px;z-index:10000;padding:12px;background:#7f1d1d;color:#fff;border:1px solid #fecaca;border-radius:8px;font-size:14px">사무실 기능을 불러오지 못했습니다. 새로고침 후에도 같으면 이 대화에 알려주세요. 이 화면에서 결정은 전송되지 않았습니다.</div>
-<script src="office-runtime.js?v=arch-20261128" onerror="document.getElementById('runtime-load-error').hidden=false"></script>
+<script src="office-runtime.js?v=arch-20261201" onerror="document.getElementById('runtime-load-error').hidden=false"></script>
 </body>
  </html>
