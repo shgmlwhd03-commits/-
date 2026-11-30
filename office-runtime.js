@@ -5,7 +5,7 @@ const FLOORS = [
   { id: "f6", num: "6F", name: "경영진 · 👑 총괄·부총괄 · 🍉 수박이 · 🛠️ 일꾼", tone: "pent" },
   { id: "f5", num: "5F", name: "커머스·수익층 · 🛍️ 스마트스토어·위탁 · 🤝 브랜드커넥트 · 📈 적립", tone: "cyan" },
   { id: "f4", num: "4F", name: "블로그·애드센스층 · 💵 tudeori · 📚 머니리포트 · ✈️ 영문 · 📸 SNS", tone: "purple" },
-  { id: "f3", num: "3F", name: "창작소설층 · 📖 10화 연재(3인 공동 집필)", tone: "cyan" },
+  { id: "f3", num: "3F", name: "창작소설층 · 📖 원고 보관(비공개 · 공개 연재 보류)", tone: "cyan" },
   { id: "f2", num: "2F", name: "응모·티켓층 · 🎟️ 피클 티켓 · 🎁 공공 퀴즈·지원금 · 🏭 큐맥스", tone: "purple" }
 ];
 
@@ -35,8 +35,8 @@ const rooms = [
     say: "최종 확인·발행 클릭만 합니다!", foot: "부총괄 · 최종 확인·실제 발행/비공개 클릭 + 교차검토",
     task: "최종 확인 · 실제 발행 클릭 · 교차검토", taskState: "work",
     issue: "검토할 건이 있어요!",
-    guide: "부총괄(해병이)은 데일리 머니리포트·영문 여행 블로그·쿠팡파트너스를 운영하고 관리자(뮤즈)와 교차검토합니다. 발행 전 팩트·저작권·약관 검수는 총괄이 최종 확인합니다. 2026-11-28 08:28 지시로 크레딧을 최소만 씁니다 — 게시판 원고 수정안·사전 검수는 뮤즈·큐가 하고, 부총괄은 최종 확인과 실제 발행·비공개 클릭만 합니다. 총괄·부총괄·관리자·부관리자 4인 상시 수평전개(임시정지 시 무중단 인계)로 진행 현황·작업 위치·확인 기준·다음 단계를 공유합니다.",
-    state: "working", ticker: "데일리 머니리포트 고향사랑기부제 /12 표 머리행 보완·재발행 + Threads 완결형 재게시 완료 · 애드센스 '준비중' · 영문 여행 블로그 3편 추가 발행·색인 완료", updated: "12:35"
+    guide: "부총괄(해병이)은 데일리 머니리포트·영문 여행 블로그·쿠팡파트너스를 운영하고 관리자(뮤즈)와 교차검토합니다. 2026-11-30 저녁 대표님 통보로 크레딧이 소진되어, 데일리 머니리포트 정기 발행·영문 여행·@daily.moneynote 운영은 복구 시까지 총괄(투덜이)과 관리자실(뮤즈·큐)이 수평전개로 이어받습니다. 남아 있는 숏츠 v5 완성본과 「가정 셀프 수리 4종 비교」 초안은 대표님 검수·승인 대기입니다.",
+    state: "idle", ticker: "크레딧 소진(11-30 저녁 대표님 통보) · 숏츠 v5(좌측 반바퀴 회전 대열 · 44.7초) 완성 → 대표님 검수 대기 · 미완료 건 총괄·관리자실 인계", updated: "21:00"
   },
   {
     id: "director_subaki", floor: "f6", zone: "direct", tag: "위탁", director: true,
@@ -95,29 +95,29 @@ const rooms = [
   {
     id: "invest_sp500", floor: "f5", zone: "direct", tag: "해병이",
     title: "📈 미국 S&P500 적립투자부", worker: "📈", name: "오적립 주임",
-    say: "실시간 시세 보고 있어요!", foot: "매주 월요일 1주 적립 · 실시간 공개 시세(계좌 연동 없음)",
-    task: "실시간 공개 시세 표시", taskState: "work",
+    say: "공개 시세만 보고 있어요!", foot: "실시간 공개 시세(계좌 연동 없음) · 적립 내역 비공개",
+    task: "공개 시세만 표시(적립 내역 비공개)", taskState: "work",
     issue: "",
-    guide: "매주 월요일 09:05 S&P500 ETF 1주 적립 알림을 보냅니다. 캐릭터를 누르면 공개 시세(현재가·전일 대비 등락률·장중/장마감)와 1주 적립 현황(평단 23,755원 기준 평가손익)이 60초마다 갱신되는 주식창이 열립니다. 계좌·증권사 연동은 하지 않고, 주문·체결은 대표님이 직접 합니다.",
-    state: "working", ticker: "TIGER 미국S&P500(360750) 실시간 공개 시세 · 매주 월요일 1주 적립(다음 11/30 09:05) · 계좌 연동 없음 · 주문은 대표님 직접", updated: "13:20"
+    guide: "매주 월요일 09:05 적립 알림을 보냅니다. 캐릭터를 누르면 공개 시세(현재가·전일 대비 등락률·장중/장마감)가 60초마다 갱신되는 주식창이 열립니다. 적립 수량·평단·평가금액·평가손익 같은 개인 보유 내역은 공개 화면에 표시하지 않습니다(내부 장부에만 기록). 계좌·증권사 연동은 하지 않고, 주문·체결은 대표님이 직접 합니다.",
+    state: "working", ticker: "TIGER 미국S&P500(360750) 공개 시세만 표시 · 보유 수량·평단·평가금액은 공개 화면에 싣지 않음(비공개 동기화) · 매주 월요일 적립은 대표님 직접", updated: "21:00"
   },
   {
     id: "tistory", floor: "f4", zone: "partner", tag: "투덜이",
     title: "💵 투덜이 티스토리팀", worker: "🤵", name: "투덜이 팀장",
-    say: "소화기 글 발행 준비!", foot: "모바일웹 해제 완료 · 소화기 3채널 · 애드센스 준비중",
-    task: "소화기 3채널 발행 · 애드센스 대기", taskState: "wait",
-    issue: "발행 지시 대기 중!",
-    guide: "tudeori.tistory.com 수익화 팀입니다. 모바일웹 자동연결을 해제해 모바일 루트가 PC 반응형 스킨으로 열리고, 차량용 소화기 3채널은 총괄 승인 후 발행을 기다립니다. 창작소설 '창작소설' 카테고리를 신설해 연재 유입을 붙입니다.",
-    state: "working", ticker: "모바일웹 자동연결 해제 완료(모바일 루트=PC 반응형 스킨) · 차량용 소화기 3채널 총괄 승인→발행 대기 · 애드센스 '준비중'(2시간 감시) · 창작소설 카테고리 신설 예정", updated: "12:50"
+    say: "/32 발행하고 홍보했어요!", foot: "/32 발행·Threads 홍보 완료 · 애드센스 준비중",
+    task: "발행·홍보 완료 · 애드센스 대기", taskState: "work",
+    issue: "애드센스 승인 대기!",
+    guide: "tudeori.tistory.com 수익화 팀입니다. 2026-11-30 /32 「에스컬레이드 1만 km 소모품 점검」을 공개 발행하고 Threads로 홍보했습니다. 창작소설은 공개분 4편을 비공개(원고 보존)로 두고 연재를 보류했습니다. 애드센스는 '준비중'으로 승인 메일을 기다립니다.",
+    state: "working", ticker: "/32 「에스컬레이드 1만 km 소모품 점검」 11-30 13:22 공개 발행 + Threads 홍보 완료 · 창작소설 4편 비공개(원고 보존) · 애드센스 '준비중'", updated: "21:00"
   },
   {
     id: "haebyeongi_adsense", floor: "f4", zone: "direct", tag: "해병이",
     title: "📚 데일리 머니리포트팀", worker: "🧑‍🚀", name: "해병이 팀장",
-    say: "11시 정보글 올렸어요!", foot: "데일리 머니리포트 · 매일 11:00 · 애드센스 준비중",
-    task: "매일 11:00 정보글 · 애드센스 대기", taskState: "work",
-    issue: "애드센스 회신 대기!",
-    guide: "daily-money-note.tistory.com 돈·세금 고단가 정보글 팀입니다. 고향사랑기부제 /12를 발행·보완했고 애드센스는 '준비중'입니다. 발행 전 팩트·출처·저작권 검수는 총괄이 확인합니다.",
-    state: "working", ticker: "고향사랑기부제 /12 공개 발행(11:05) · 표 머리행 보완 재발행·Threads 완결형 재게시 완료 · 애드센스 '준비중' · 다음 11:00 고단가 정보글", updated: "12:35"
+    say: "11시 정보글 올렸어요!", foot: "데일리 머니리포트 · 크레딧 소진으로 관리자실 인계",
+    task: "크레딧 소진 · 인계", taskState: "wait",
+    issue: "발행 승인 대기!",
+    guide: "daily-money-note.tistory.com 돈·세금 고단가 정보글 팀입니다. 고향사랑기부제 /12를 발행·보완했고 애드센스는 '준비중'입니다. 2026-11-30 저녁 해병이 크레딧 소진으로 11:00 정기 발행은 총괄·관리자실이 이어받았고, 「가정 셀프 수리 4종 비교」 초안은 발행 승인을 기다립니다. 발행 전 팩트·출처·저작권 검수는 총괄이 확인합니다.",
+    state: "idle", ticker: "고향사랑기부제 /12 발행 유지 · 해병이 크레딧 소진(11-30) → 11:00 정보글·영문·@daily.moneynote는 총괄·관리자실 인계 · 「가정 셀프 수리 4종 비교」 초안 결재 대기", updated: "21:00"
   },
   {
     id: "travel", floor: "f4", zone: "direct", tag: "해병이",
@@ -125,38 +125,36 @@ const rooms = [
     say: "영문 3편 색인 완료!", foot: "Korea Travel Note · 영문 애드센스",
     task: "서울 글 표 보완 승인 대기", taskState: "wait",
     issue: "표 배치 보완 승인 대기!",
-    guide: "영문 여행 블로그(koreatravelnote2026)로 해외 검색 유입과 애드센스 수익을 노립니다. 3편을 추가 발행하고 색인을 요청했으며, 서울 글 모바일 표 배치 보완만 승인을 기다립니다.",
-    state: "idle", ticker: "Korea Travel Note 3편 추가 공개 발행·색인 요청 완료 · 다음: 서울 글 모바일 표 배치 보완(승인 대기) · 다음 영문 글 11:00 슬롯", updated: "11:30"
+    guide: "영문 여행 블로그(koreatravelnote2026)로 해외 검색 유입과 애드센스 수익을 노립니다. 11-30 운영을 재개했고 3편 추가 발행·색인 요청분은 그대로 유지되며, 서울 글 모바일 표 배치 보완만 승인을 기다립니다. 해병이 크레딧 소진으로 다음 영문 글 발행은 관리자실이 이어받습니다.",
+    state: "idle", ticker: "영문 여행 블로그 운영 재개(11-30) · 3편 추가 발행·색인 유지 · 서울 글 모바일 표 배치 보완은 대표님 승인 대기", updated: "21:00"
   },
   {
     id: "sns", floor: "f4", zone: "partner", tag: "투덜이",
     title: "📸 인스타·스레드팀", worker: "📸", name: "SNS 매니저",
-    say: "프로필부터 채울게요!", foot: "인스타·스레드 @tudeori.carlife · 블로그 유입",
-    task: "프로필 세팅 · 첫 게시물 준비", taskState: "work",
-    issue: "첫 게시물 준비 중!",
-    guide: "인스타·스레드(@tudeori.carlife)는 블로그·창작소설·소화기 콘텐츠의 유입 채널입니다. 계정은 제한 없이 활성이고 Threads 연동도 정상이라, 프로필 사진·소개를 채우고 첫 게시물(소화기 카드뉴스)을 올립니다.",
-    state: "working", ticker: "인스타 @tudeori.carlife 활성 확인(제한 없음·Threads 연동 정상) · 프로필 사진·소개글 세팅 중 · 첫 게시물 차량용 소화기 카드뉴스 6장 준비", updated: "12:50"
+    say: "블로그 글을 SNS로 보내요!", foot: "인스타·스레드 @tudeori.carlife · 블로그 유입",
+    task: "콘텐츠 게시 · Threads 유입", taskState: "work",
+    issue: "",
+    guide: "인스타·스레드(@tudeori.carlife)는 블로그 글의 유입 채널입니다. 11-30 운영을 재개해 /30 고급휘발유 콘텐츠를 게시했고 @daily.moneynote도 다시 돌아갔습니다. 창작소설 Threads 티저 2건은 보관(프로필 비노출) 상태이며, 숏츠 v5 업로드 채널은 대표님 결정을 기다립니다.",
+    state: "working", ticker: "인스타 @tudeori.carlife 운영 재개(11-30 /30 고급휘발유 콘텐츠 게시) · @daily.moneynote 재개 · Threads 티저 2건 보관 유지", updated: "21:00"
   },
   {
     id: "novel", floor: "f3", zone: "instinct", tag: "공동",
     title: "📖 창작소설 연재팀", worker: "📖", name: "집필 3인",
-    say: "10화, 3인 합작 중!", foot: "하루 2편(오전·저녁) × 5일 = 10화 · tudeori '창작소설'",
-    task: "1화 합작 · 10화 시놉시스", taskState: "work",
-    issue: "총괄 검토 대기!",
-    guide: "일꾼·뮤즈·큐 3인이 함께 쓰는 창작소설 팀입니다. 하루 2편(오전·저녁) × 5일 = 10화 완결로 연재하고, tudeori '창작소설' 카테고리와 Threads로 유입을 붙입니다. 노골적 성묘사·잔혹한 신체훼손은 쓰지 않고 애드센스 정책선을 지키며, 총괄이 최종 검토·승인합니다.",
-    state: "working", ticker: "1화 비교 시안 3편 완성(큐·뮤즈·일꾼) → 3인 합작 자극적 스릴러 통합본·10화 시놉시스 조율 중 · 하루 2편×5일=10화 완결 · 총괄 최종 검토 후 연재", updated: "12:40",
-    site: "https://tudeori.tistory.com/category/창작소설", siteLabel: "창작소설 연재 보기"
+    say: "원고는 보관 중이에요!", foot: "공개 연재 보류 · 원고 내부 보관(비공개)",
+    task: "비공개 전환 완료 · 원고 내부 보관", taskState: "wait",
+    issue: "",
+    guide: "일꾼·뮤즈·큐 3인이 함께 쓴 창작소설 팀입니다. 2026-11-30 대표님 지시로 공개분 4편(목차 /24 · 1화 /25 · 2화 /29 · 3화 /31)을 비공개로 전환하고 Threads 티저 2건을 보관했습니다 — 삭제 없이 원고는 보존합니다. 1화 합작본·10화 시놉시스는 내부 보관이며, 공개 연재는 대표님 재개 지시가 있을 때 다시 시작합니다.",
+    state: "idle", ticker: "창작소설 4편(목차 /24 · 1화 /25 · 2화 /29 · 3화 /31) + Threads 티저 2건 비공개·보관 전환 완료(원고 보존) · 공개 연재 보류", updated: "21:00"
   },
   {
     id: "novel_writer", floor: "f3", zone: "partner", tag: "투덜이",
     title: "✍️ 연재 작가 · 404호", worker: "✍️", name: "연재 작가",
-    say: "404호 10화 쓰는 중!",
-    foot: "404호 연재 · tudeori '창작소설' 카테고리",
-    task: "404호 10화 연재 중", taskState: "work",
+    say: "원고 정리해 두었어요!",
+    foot: "404호 연재 보류 · 원고 비공개 보존",
+    task: "연재 보류 · 원고 보존", taskState: "wait",
     issue: "",
-    guide: "창작소설 '404호'를 연재하는 작가 자리입니다. 하루 2편(09:00·20:00) × 5일 = 10화로 끊기지 않게 올리고, 초안은 총괄·관리자 검수를 거쳐 tudeori '창작소설' 카테고리에 발행합니다. 캐릭터나 방을 누르면 연재 목록이 새 창으로 열립니다.",
-    state: "working", ticker: "404호 10화 연재 중 · 1화 발행 준비(총괄 검수 통과분부터 공개) · 하루 2편 09:00·20:00 · 읽으러 가기: tudeori '창작소설'", updated: "13:20",
-    site: "https://tudeori.tistory.com/category/창작소설", siteLabel: "창작소설 연재 보기"
+    guide: "창작소설 '404호'를 쓴 작가 자리입니다. 2026-11-30 공개분 4편을 비공개로 전환해 원고를 보존했고, 연재는 보류 상태입니다. 재개 지시가 있으면 3인 합작본부터 총괄·관리자 검수를 거쳐 순차 발행합니다.",
+    state: "idle", ticker: "404호 10화 — 공개 연재 보류(4편 비공개 · 원고 보존) · 재개 지시 시 3인 합작본부터", updated: "21:00"
   },
   {
     id: "ticket", floor: "f2", zone: "instinct", tag: "공동",
@@ -677,7 +675,8 @@ function reportLabel(k) { const r = reportOf(k); return r ? "자기보고 " + (h
 function checkLine(id, name, raw) {
   const k = (raw && raw[id] && typeof raw[id] === "object") ? raw[id] : {};
   const cr = checkState(k.credit), op = checkState(k.ops), rl = reportLabel(k), r = reportOf(k);
-  const parts = [cr ? "크레딧 확인 " + hhmmOf(cr.checked_at) : "크레딧 미확인", op ? "가동 확인 " + hhmmOf(op.checked_at) : "가동 미확인"];
+  const dep = (k.credit && typeof k.credit === "object" && k.credit.state === "depleted") ? ("크레딧 소진 " + (hhmmOf(k.credit.checked_at) || "보고")) : null;
+  const parts = [cr ? "크레딧 확인 " + hhmmOf(cr.checked_at) : (dep || "크레딧 미확인"), op ? "가동 확인 " + hhmmOf(op.checked_at) : "가동 미확인"];
   if (rl) parts.push(rl);
   return { text: name + parts.join(" · "), title: r ? ("자기보고(" + (typeof r.source === "string" ? r.source : "출처 미상") + "): " + r.text.trim()) : "확인 기록 없음" };
 }
@@ -2394,7 +2393,7 @@ function renderPrizePanel(id) {
 /* ================= 📈 실시간 공개 시세 (계좌 연동 없음) ================= */
 /* 대표님 계좌·증권사 API는 연결하지 않는다. 공개 시세만 읽어 현재가·등락률·평가손익·장 상태를 보여 준다. */
 const STOCK = {
-  code: "360750", name: "TIGER 미국S&P500", shares: 1, avg: 23755, fallback: 23755,
+  code: "360750", name: "TIGER 미국S&P500", fallback: 23755,
   quote: null, at: 0, state: "idle", err: "", busy: false, timer: null
 };
 const STOCK_API = "https://polling.finance.naver.com/api/realtime/domestic/stock/" + STOCK.code;
@@ -2510,13 +2509,7 @@ function stockMarketState(q) {
 function renderStockPanel() {
   const q = STOCK.quote;
   const chart = (STATUS && STATUS.invest_sp500 && STATUS.invest_sp500.chart) || null;
-  const shares = Number(STOCK.shares) || 1;
-  const avg = Number(STOCK.avg) || 23755;
   const price = q ? q.price : ((chart && Number(chart.price_per_share_krw)) || STOCK.fallback);
-  const cost = avg * shares;
-  const value = price * shares;
-  const pnl = value - cost;
-  const pnlPct = cost ? (pnl / cost) * 100 : 0;
   const change = q ? Number(q.change) || 0 : 0;
   const ratio = q ? Number(q.ratio) || 0 : 0;
   const dir = change > 0 ? "up" : change < 0 ? "down" : "flat";
@@ -2531,7 +2524,7 @@ function renderStockPanel() {
     ? `<div class="sp-ohlc"><span>시가 <b>${fmtNum(q.open)}</b></span><span>고가 <b>${fmtNum(q.high)}</b></span><span>저가 <b>${fmtNum(q.low)}</b></span><span>거래량 <b>${fmtNum(q.volume)}</b></span></div>`
       + (range !== null ? `<div class="sp-range" title="오늘 저가~고가 범위에서 현재가 위치"><span class="sp-range-bar"><i style="left:${range.toFixed(1)}%"></i></span><span class="sp-range-lb">저 ${fmtNum(q.low)} · 고 ${fmtNum(q.high)}</span></div>` : "")
     : `<p class="sp-note">${STOCK.state === "loading" ? "공개 시세를 받아오는 중입니다." : "공개 시세를 받지 못해 최근 실체결 기준가(11/20 · 23,755원)로 표시합니다."}${STOCK.err ? `<br><small>${esc(STOCK.err)}</small>` : ""}</p>`;
-  return `<section class="stock-panel live" aria-label="실시간 공개 시세와 적립 현황">
+  return `<section class="stock-panel live" aria-label="실시간 공개 시세(보유 내역 비공개)">
     <div class="sp-head">
       <h3>📈 <b>${esc(q ? q.name : STOCK.name)}</b> <span class="sp-code">${STOCK.code}</span></h3>
       <span class="sp-mkt ${mkt.on ? "on" : "off"}">${mkt.on ? "● " + mkt.txt : "○ " + mkt.txt}</span>
@@ -2543,15 +2536,14 @@ function renderStockPanel() {
     <div class="sp-vs">전일 종가 ${q ? fmtNum(price - change) : "—"} 대비 · ${statusTxt} ${stamp ? "· " + esc(stamp) + " (" + ageTxt + ")" : ""}</div>
     ${detail}
     <div class="sp-mine">
-      <span class="sp-mine-h">내 적립 ${shares}주 · 평단 ${fmtNum(avg)}원</span>
-      <span>평가금액 <b>${fmtNum(value)}원</b></span>
-      <span class="sp-pnl ${pnl > 0 ? "up" : pnl < 0 ? "down" : "flat"}">평가손익 ${pnl > 0 ? "+" : pnl < 0 ? "−" : ""}${fmtNum(Math.abs(pnl))}원 (${pnlPct > 0 ? "+" : pnlPct < 0 ? "−" : ""}${Math.abs(pnlPct).toFixed(2)}%)</span>
+      <span class="sp-mine-h">🔒 적립 수량·평단·평가금액은 공개 화면에 표시하지 않습니다</span>
+      <span>적립 내역은 내부 장부에만 기록하며, 이 화면은 공개 시세 전용입니다</span>
     </div>
     <div class="sp-foot">
       <span class="sp-src">${q ? "출처 " + esc(q.source) + " 공개 시세" : "출처 최근 실체결 기준가"} · 다음 적립 ${stockNextMonday()}(월) 09:05</span>
       <button type="button" class="sp-refresh" id="sp-refresh" onclick="stockRefresh(true)" title="지금 공개 시세를 다시 받아옵니다">⟳ 새로고침</button>
     </div>
-    <small>계좌·증권사 연동 없음 · 공개 데이터만 표시 · 60초마다 자동 갱신 · 주문·체결은 대표님이 직접</small>
+    <small>계좌·증권사 연동 없음 · 공개 데이터만 표시 · 보유·평단·평가금액 비공개 · 60초마다 자동 갱신 · 주문·체결은 대표님이 직접</small>
   </section>`;
 }
 
