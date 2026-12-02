@@ -3149,7 +3149,7 @@
     <div class="cshop-head">
       <span class="cshop-title">🛍️ 위탁판매실</span>
       <span class="cstat idle" id="cshop-state">IDLE</span>
-      <span class="cshop-sub">무재고 낱개 위탁 단일 트랙 · 수수료 6.63% 반영 순마진 15% 기준</span>
+      <span class="cshop-sub">무재고 낱개 위탁 단일 트랙 · 수수료 6.63% 반영 순마진 10% 기준 · 도서산간 흑자</span>
       <span class="cshop-time" id="cshop-time" title="status.json 마지막 갱신">--:--</span>
     </div>
 
@@ -3164,7 +3164,8 @@
       <div class="csec-h">🔎 소싱·검증 기준 <em>생활·계절·차량 잡화 · 위탁 가능 카테고리</em></div>
       <ul class="rules">
         <li><b>3사 검색량 평균 1~3위</b> — 네이버(쇼핑·데이터랩)·구글·쿠팡 3사 검색량을 평균 내 상위 1~3위에 함께 오른 품목만 소싱 후보로 올립니다.</li>
-        <li><b>등급가 15% 기준</b> — 사업자 등급가(공급가+배송비) 기준 순마진 15% 이상만 후보로 인정합니다. 실제 수수료율·반품 비용이 미확정이라 보수적으로 잡았습니다.</li>
+        <li><b>등급가 10%·도서산간 흑자 기준</b> — 사업자 등급가(공급가+배송비) 기준 순마진 10% 이상이면서, 도서산간 배송비(+5,000원)를 더해도 흑자가 남는 품목만 후보로 인정합니다(12-02 기준 15% → 10% 확대).</li>
+        <li><b>단가·품절 3시간 자동 감시</b> — 도매처 공급가·품절 상태를 3시간 주기로 자동 확인합니다(12-02 10:30 정식 등록 · 부총괄 진행). 변동이 잡히면 판매가·옵션을 조정하거나 순차 교체합니다.</li>
         <li><b>적용 범위</b> — 생활·계절·차량 잡화 등 위탁 가능 카테고리 안에서만. 대기업 브랜드·초저가 생필품은 마진이 남지 않아 제외합니다.</li>
         <li><b>공동 검증</b> — 후보는 유효성(수요·계절성)과 상품성(공급가·배송·반품·KC)을 실측한 뒤 공동 검증으로 최종 확정합니다.</li>
         <li><b>국내 위탁처 우선</b> — 당분간 국내 위탁처(도매매·오너클랜 등)만 사용합니다. 알리·테무 해외직구와 제조사 직접 접촉은 추후 사입 단계로 미룹니다.</li>
@@ -3173,7 +3174,7 @@
     </div>
 
     <div class="csec">
-      <div class="csec-h">🔄 아이템 검증 <em>판매 개시 — 방풍비닐 3종 판매중(자석 커튼 120×210·150×230 + 초특대형 2종) · 2in1 스크레이퍼 등록 준비</em></div>
+      <div class="csec-h">🔄 아이템 검증 <em>판매 개시 — 방풍비닐 3종 판매중 · 순마진 10%↑(도서산간 흑자) 기준 추가 상품 실측·등록 중 · 단가·품절 3시간 자동 감시 가동</em></div>
       <div class="lineup" id="lineup"></div>
     </div>
 
@@ -3219,6 +3220,6 @@
 <script src="red-read.js"></script>
 <script src="decision-guard.js?v=16a015885d8b"></script>
 <div id="runtime-load-error" role="alert" hidden style="position:fixed;top:8px;left:8px;right:8px;z-index:10000;padding:12px;background:#7f1d1d;color:#fff;border:1px solid #fecaca;border-radius:8px;font-size:14px">사무실 기능을 불러오지 못했습니다. 새로고침 후에도 같으면 이 대화에 알려주세요. 이 화면에서 결정은 전송되지 않았습니다.</div>
-<script src="office-runtime.js?v=arch-20261201" onerror="document.getElementById('runtime-load-error').hidden=false"></script>
+<script src="office-runtime.js?v=arch-20261202b" onerror="document.getElementById('runtime-load-error').hidden=false"></script>
 </body>
  </html>
