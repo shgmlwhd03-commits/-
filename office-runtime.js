@@ -44,6 +44,12 @@ const rooms = [
     say: "스마트스토어 심사 진행 중!", foot: "위탁·스마트스토어 실행 총괄 · 확정 건만 최소 알림",
     task: "스마트스토어 심사 · 위탁 등급가 준비", taskState: "work",
     issue: "실행 확인이 필요해요!",
+    /* 스마트스토어 바로가기 — 공개 페이지이므로 외부 URL 새 창 이동만 둔다.
+       로그인 정보·계정 ID/비밀번호·판매 데이터·주문/등록 실행 기능은 넣지 않는다. */
+    shopLinks: [
+      { label: "센터", url: "https://sell.smartstore.naver.com/", title: "스마트스토어 판매자센터 (새 창)" },
+      { label: "스토어", url: "https://smartstore.naver.com/bureuljini", title: "부를지니마켓 공개 스토어 (새 창)" }
+    ],
     guide: "수박이 이사는 스마트스토어·위탁 실행을 맡습니다. 서류 2/2건 제출로 정식 심사중이고, 위탁은 무재고 낱개 단일 트랙 재상신(#24·#25) 결과를 기다립니다. 등급가 실측은 수박이 이사 로그인 세션 협조가 필요하고, 계좌·금융 인증은 직접 처리합니다. 확정 건만 최소 알림으로 전달합니다.",
     state: "working", ticker: "스마트스토어 서류 2/2건 제출 완료 → 정식 심사중(3영업일) · 위탁 재상신(#24·#25) 1안/2안/보류 선택 대기 · 확정 건만 최소 알림", updated: "12:20"
   },
@@ -243,6 +249,10 @@ function roomHTML(r, i) {
   const ceo = r.ceo === true;
   const director = r.director === true;
   const site = typeof r.site === "string" && /^https?:\/\//.test(r.site) ? r.site : "";
+  /* 바로가기 링크는 http(s) 외부 URL만 허용한다(단순 새 창 이동). */
+  const shopLinks = Array.isArray(r.shopLinks)
+    ? r.shopLinks.filter(l => l && typeof l.url === "string" && /^https?:\/\//.test(l.url))
+    : [];
   const stage = `<div class="room-stage">${workerHTML(r)}${LAPTOP}</div>`;
 
   return `
@@ -263,6 +273,7 @@ function roomHTML(r, i) {
           <span class="led-time" id="time-${r.id}" title="마지막 갱신">--:--</span>
         </div>
         <div class="nowchip ${r.taskState || "wait"}" id="now-${r.id}" title="현재 담당 업무"><i></i>${esc(r.task || r.foot)}</div>
+        ${shopLinks.length ? `<div class="room-shop" aria-label="스마트스토어 바로가기">${shopLinks.map(l => `<a class="shop-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.title || (l.label + " (새 창)"))}">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
         <div class="room-foot"><span class="foot-txt" id="foot-${r.id}">${esc(r.foot)}</span></div>
         <div class="alert-box" id="alertbox-${r.id}">
           <div class="alert-guide" id="guide-${r.id}"><span class="guide-tag">해결</span>${esc(r.guide)}</div>
