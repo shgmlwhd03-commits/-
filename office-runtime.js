@@ -2027,7 +2027,19 @@ function applyStatus(data) {
   updatePill();
 }
 
+/* ================= 실시간 동기화 =================
+   status.json은 GitHub Pages CDN(max-age 600초)을 거치므로 캐시를 반드시 우회한다.
+   - cache: "no-store" + ?t=Date.now() 캐시 버스터
+   - 화면이 보이는 동안 30초마다 다시 읽어 바뀐 값만 화면에 반영(새로고침 불필요)
+   - 탭이 다시 보이거나(visibilitychange) 창이 포커스를 받거나 네트워크가 복구되면 즉시 한 번 더 읽는다
+   - 화면이 숨겨진 동안에는 요청을 멈춰 배터리·트래픽을 아낀다
+*/
+const STATUS_POLL_MS = 30000;
+let statusLoading = false, statusTimer = null;
+
 async function loadStatus() {
+  if (statusLoading) return;          // 이전 요청이 끝나기 전에는 겹쳐 보내지 않는다
+  statusLoading = true;
   try {
     const res = await fetch("./status.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -2036,7 +2048,7 @@ async function loadStatus() {
     STATUS = displayData;            // 보고 모달이 최신 내용을 그릴 수 있도록 먼저 반영
     applyStatus(displayData);
     lastSync = hhmm();
-    setSyncNote(true, "● 자료 수신 " + lastSync + " · 원자료 " + sourceStamp(data.updated));
+    setSyncNote(true, "● 자료 수신 " + lastSync + " · 원자료 " + sourceStamp(data.updated) + " · 실시간 " + Math.round(STATUS_POLL_MS / 1000) + "초 갱신");
   } catch (e) {
     if (!STATUS) {
       applyStatus(null);
@@ -2044,7 +2056,22 @@ async function loadStatus() {
     } else {
       setSyncNote(false, "○ 연결 지연 · 마지막 상태 유지");
     }
+  } finally {
+    statusLoading = false;
   }
+}
+
+function scheduleStatusPoll(delay) {
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(async () => {
+    if (document.visibilityState === "visible") await loadStatus();
+    scheduleStatusPoll(STATUS_POLL_MS);
+  }, typeof delay === "number" ? delay : STATUS_POLL_MS);
+}
+
+function refreshStatusNow() {
+  if (document.visibilityState === "visible") loadStatus();
+  scheduleStatusPoll(STATUS_POLL_MS);   // 다음 자동 갱신은 지금부터 다시 센다
 }
 
 /* ================= 🛍️ 위탁판매실 현황판 ================= */
@@ -4092,7 +4119,12 @@ setInterval(paintClock, 1000);
 loadStatus();
 loadPrizeProgress();
 stockAutoStart();
-setInterval(loadStatus, 60000);
+scheduleStatusPoll();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshStatusNow();
+});
+window.addEventListener("focus", refreshStatusNow);
+window.addEventListener("online", refreshStatusNow);
 /* 화면 전환: 주소(?view=shop) → 저장된 선택 → 기본 전체 빌딩 */
 (function initView() {
   let v = null, open = null;
