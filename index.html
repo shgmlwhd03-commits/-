@@ -931,7 +931,9 @@
     background: rgba(46, 16, 101, 0.8);
     color: #ede9fe;
   }
-  .room.ceo .desk { width: 34px; }
+  .room.ceo .desk { width: 38px; }
+  /* 일꾼 책상: 가장 작고 소박하게(2026-12-02 대표님 지시) — 총괄·부총괄보다 작게 */
+  #room-instinct .desk { width: 26px; height: 8px; background: #4a331e; }
   .room.ceo .room-open { border-color: rgba(251, 191, 36, 0.55); }
   .room.ceo.partner .room-open { border-color: rgba(167, 139, 250, 0.6); background: rgba(46, 16, 101, 0.6); color: #ede9fe; }
 
@@ -2393,7 +2395,8 @@
     .pent-bar .rev-chart { height: 26px; }
     .pent-bar .rev-labels { font-size: 7px; }
     .room.ceo .room-stage { padding-top: 15px; gap: 24px; }
-    .room.ceo .desk { width: 46px; }
+    .room.ceo .desk { width: 56px; }
+    #room-instinct .desk { width: 38px; height: 11px; }
     .rev-boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     .rev-board { flex-direction: column; align-items: stretch; gap: 1px; padding: 3px 6px; font-size: 10px; }
     .rev-board .rb-label { font-size: 8.5px; }
