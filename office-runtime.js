@@ -1038,6 +1038,9 @@ function chiefData(raw) {
       title: it.title.trim(),
       detail: str(it.detail, ""),
       url: (typeof it.url === "string" && /^https?:\/\//.test(it.url)) ? it.url : "",
+      links: (Array.isArray(it.links) ? it.links : [])
+        .filter(l => l && typeof l.url === "string" && /^https?:\/\//.test(l.url) && typeof l.label === "string" && l.label.trim())
+        .map(l => ({ label: l.label.trim(), url: l.url })),
       ackVersion: RedRead.version(it),
       status: str(it.status, ""),
       completed_at: str(it.completed_at, ""),
@@ -1549,6 +1552,7 @@ function renderChief(raw) {
           ${it.detail ? `<p>${esc(it.detail)}</p>` : ""}
           ${it.room ? `<button class="cr-go" type="button" onclick="openReport('${esc(it.room)}')">원보고 보기 ›</button>` : ""}
           ${it.url ? `<a class="cr-url" href="${esc(it.url)}" target="_blank" rel="noopener">↗ ${esc(it.urlLabel)}</a>` : ""}
+          ${(it.links && it.links.length) ? `<div class="cr-links">${it.links.map(l => `<a class="cr-url" href="${esc(l.url)}" target="_blank" rel="noopener">↗ ${esc(l.label)}</a>`).join("")}</div>` : ""}
           ${ack}
         </details>
       </div>`;
