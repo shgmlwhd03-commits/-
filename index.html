@@ -2973,6 +2973,19 @@
   .goal-num em { color: #38bdf8; font-size: 10px; font-style: normal; font-weight: 700; }
   .goal-meter { margin: 5px 0 4px; height: 5px; border-radius: 3px; background: rgba(148, 163, 184, 0.25); overflow: hidden; }
   .goal-meter i { display: block; height: 100%; width: 0%; border-radius: 3px; background: linear-gradient(90deg, #22d3ee, #38bdf8 60%, #fbbf24); transition: width 0.6s ease; box-shadow: 0 0 8px rgba(56,189,248,.7); }
+
+  /* ================= 📊 채널별 일일 방문·클릭 전광판 ================= */
+  .trf { position: relative; z-index: 2; margin: 6px 8px 0; padding: 6px 8px; border-radius: 10px; background: rgba(8, 14, 28, 0.9); border: 1px solid rgba(125, 211, 252, 0.28); }
+  .trf-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 10px; color: #e0f2fe; }
+  .trf-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.5px; color: #7c93ab; }
+  .trf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .trf-cell { min-width: 0; padding: 4px 6px; border-radius: 8px; background: rgba(2, 8, 20, 0.8); border: 1px solid rgba(56, 189, 248, 0.25); }
+  .trf-cell b { display: block; font-size: 8.5px; font-weight: 800; color: #8aa0b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trf-cell .trf-num { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
+  .trf-cell .trf-sub { display: block; font-size: 8px; color: #7c93ab; }
+  .trf-cell.none .trf-num { color: #64748b; font-size: 12px; text-shadow: none; letter-spacing: 0; }
+  .trf-note { margin: 4px 0 0; font-size: 8px; color: #7c93ab; }
+
   .goal-chips { display: flex; flex-wrap: wrap; gap: 3px; }
   .goal-chips .gchip {
     display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px;
@@ -3122,6 +3135,13 @@
     <p class="goal-note" id="goal-note"></p>
   </section>
 
+  <!-- 📊 채널별 일일 방문·클릭 전광판 (status.json traffic 이 오면 숫자 표시 · 없으면 집계 대기) -->
+  <section class="trf" id="trf" aria-label="채널별 오늘 방문수·클릭수 전광판">
+    <div class="trf-head"><b>📊 채널별 일일 방문·클릭</b><span class="trf-date" id="trf-date">집계 대기</span></div>
+    <div class="trf-grid" id="trf-grid"></div>
+    <p class="trf-note" id="trf-note">각 채널 공식 통계 기준 · 확인된 값만 표시 · 숫자가 없으면 집계 대기</p>
+  </section>
+
   <!-- 🗂️ 대표 승인 창구: 대표님 승인·결정이 필요한 안건만 표시 -->
   <section class="chief" id="chief" aria-label="경영진 보고·결재 창구 · 대표 결재">
     <button class="chief-head" id="chief-head" type="button" onclick="toggleChief()" aria-expanded="true" aria-controls="chief-body">
@@ -3260,6 +3280,6 @@
 <script src="red-read.js"></script>
 <script src="decision-guard.js?v=16a015885d8b"></script>
 <div id="runtime-load-error" role="alert" hidden style="position:fixed;top:8px;left:8px;right:8px;z-index:10000;padding:12px;background:#7f1d1d;color:#fff;border:1px solid #fecaca;border-radius:8px;font-size:14px">사무실 기능을 불러오지 못했습니다. 새로고침 후에도 같으면 이 대화에 알려주세요. 이 화면에서 결정은 전송되지 않았습니다.</div>
-<script src="office-runtime.js?v=arch-20261203b" onerror="document.getElementById('runtime-load-error').hidden=false"></script>
+<script src="office-runtime.js?v=arch-20261203c" onerror="document.getElementById('runtime-load-error').hidden=false"></script>
 </body>
  </html>
