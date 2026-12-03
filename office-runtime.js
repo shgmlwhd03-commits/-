@@ -447,6 +447,7 @@ function render() {
     setBoardText(id, "자기보고 시각미상 · " + tickerFor("unverified", r.ticker, laneOf(id)), r.updated, "unverified");
   });
   renderRevenue(null);
+  renderTraffic(null);
   renderShop(null);
   renderSignals(null);
   renderChief(null);
@@ -732,6 +733,33 @@ function goalData(raw) {
     note: str(src.note, ""),
     channels
   };
+}
+
+/* ================= 📊 채널별 일일 방문·클릭 전광판 =================
+   status.json traffic = { date:"YYYY-MM-DD", unit:"방문"|"클릭", channels:[{ key, today, yesterday }] } 이 오면 숫자를 표시한다.
+   숫자가 없거나 확인되지 않은 채널은 '집계 대기'로 둔다(추정·더미 값 금지). 채널 목록은 고정. */
+const TRAFFIC_CHANNELS = [
+  { key: "daily-money-note", label: "티스토리 · 데일리 머니리포트" },
+  { key: "tudeori", label: "티스토리 · 투덜이" },
+  { key: "koreatravelnote2026", label: "여행블로그" },
+  { key: "smartstore", label: "스마트스토어 · 부를지니마켓" }
+];
+function renderTraffic(raw) {
+  const grid = document.getElementById("trf-grid");
+  if (!grid) return;
+  const t = raw && typeof raw === "object" ? raw : {};
+  const list = Array.isArray(t.channels) ? t.channels : [];
+  const unit = t.unit === "클릭" ? "클릭" : "방문";
+  const num = v => (typeof v === "number" && isFinite(v) && v >= 0) ? v : null;
+  grid.innerHTML = TRAFFIC_CHANNELS.map(c => {
+    const hit = list.find(x => x && x.key === c.key) || {};
+    const today = num(hit.today), yest = num(hit.yesterday);
+    if (today === null) return `<div class="trf-cell none"><b>${esc(c.label)}</b><span class="trf-num">집계 대기</span><span class="trf-sub">오늘 ${unit}수</span></div>`;
+    const sub = yest === null ? "어제 –" : "어제 " + yest.toLocaleString("ko-KR");
+    return `<div class="trf-cell"><b>${esc(c.label)}</b><span class="trf-num">${today.toLocaleString("ko-KR")}</span><span class="trf-sub">오늘 ${unit}수 · ${sub}</span></div>`;
+  }).join("");
+  const d = document.getElementById("trf-date");
+  if (d) d.textContent = (typeof t.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(t.date)) ? t.date + " 기준" : "집계 대기";
 }
 
 function renderGoal(raw) {
@@ -2038,6 +2066,7 @@ function applyStatus(data) {
   renderAssignments(src.assignments);
   renderInvite(src.invite);
   renderGoal(src.goal);
+  renderTraffic(src.traffic);
   renderGuard(src.guard);
   refreshReport();
   updatePill();
