@@ -44,6 +44,7 @@
   '#brief .slot{margin-top:8px;min-height:0}#brief .slot .fb{font-size:13px;color:#93a4c0}' +
   '#brief .stt{margin-top:6px;font-size:13.5px;font-weight:700}' +
   '#brief .cd[data-st=ok]{border-color:#16a34a}#brief .cd[data-st=no]{border-color:#dc2626}' +
+  '.sky{display:none!important}.floor::after{display:none!important}.building{background:linear-gradient(180deg,#070b14 0%,#0a111f 100%)!important}' +
   'body.rep .sky{display:none!important}body.rep{background:#05070d!important}#panel-brief{background:#05070d}' +
   '#legacy{max-width:860px;margin:6px auto 10px;border:1px solid #1d2b45;border-radius:12px;background:#080d18}' +
   '#legacy>summary{cursor:pointer;padding:12px;font-size:14px;color:#cdd8ea;list-style:none}' +
