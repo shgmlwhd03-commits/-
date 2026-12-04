@@ -5,7 +5,6 @@ const FLOORS = [
   { id: "f6", num: "6F", name: "경영진 · 👑 총괄·부총괄 · 🍉 수박이 · 🛠️ 일꾼", tone: "pent" },
   { id: "f5", num: "5F", name: "커머스·수익층 · 🛍️ 스마트스토어·위탁 · 🤝 브랜드커넥트 · 📈 적립", tone: "cyan" },
   { id: "f4", num: "4F", name: "블로그·애드센스층 · 💵 tudeori · 📚 머니리포트 · ✈️ 영문 · 📸 SNS", tone: "purple" },
-  { id: "f3", num: "3F", name: "3F · 비어 있음(창작연재 캐릭터 삭제 · 12-05 대표님 지시)", tone: "cyan" },
   { id: "f2", num: "2F", name: "응모·티켓층 · 🎟️ 피클 티켓 · 🎁 공공 퀴즈·지원금 · 🏭 큐맥스", tone: "purple" }
 ];
 
@@ -2887,7 +2886,7 @@ function liftGo(floorKey, sec) {
   LIFT_FLOOR = floorKey;
   const shaft = document.getElementById("shaft");
   if (shaft) {
-    const keys = ["f6", "f5", "f4", "f3", "f2", "f1", "b1"];
+    const keys = ["f6", "f5", "f4", "f2", "f1", "b1"];
     shaft.querySelectorAll(".tick").forEach((t, i) => t.classList.toggle("on", keys[i] === floorKey));
   }
 }
@@ -2899,7 +2898,7 @@ function buildTicks() {
   const shaft = document.getElementById("shaft");
   if (!shaft) return;
   [...shaft.querySelectorAll(".tick")].forEach(t => t.remove());
-  ["f6", "f5", "f4", "f3", "f2", "f1", "b1"].forEach(k => {
+  ["f6", "f5", "f4", "f2", "f1", "b1"].forEach(k => {
     const t = document.createElement("i");
     t.className = "tick";
     t.style.top = liftTopPct(k) + "%";
@@ -2920,7 +2919,7 @@ function liftSay(show, text) {
 }
 
 /* ================= 사운드: Web Audio 신스 (외부 파일 없음) ================= */
-const FLOOR_SOUND = { f6: true, f5: true, f4: true, f3: true, f2: true, f1: true, b1: true };
+const FLOOR_SOUND = { f6: true, f5: true, f4: true, f2: true, f1: true, b1: true };
 
 const SFX = (function () {
   const KEY = "liveoffice_sound";
