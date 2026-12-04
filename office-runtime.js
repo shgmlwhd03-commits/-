@@ -414,8 +414,7 @@ function floorHTML(f) {
        <div class="pent-assign" id="pent-assign" aria-label="임무 배분표"></div>
        <div class="pent-assign pent-duty" id="pent-duty" aria-label="크레딧 최소 운용 전담 배정"></div>
        <div class="pent-guard" id="pent-guard" aria-label="총괄 검수·준법 원칙"></div>
-       <div class="pent-roster" id="pent-roster" aria-label="6F 분장표"></div>
-       <div class="pent-invite" id="pent-invite" aria-label="뮤즈 초대코드"></div>`
+       <div class="pent-roster" id="pent-roster" aria-label="6F 분장표"></div>`
     : "";
   return `
     <section class="floor tone-${f.tone}" id="floor-${f.id}">
@@ -452,7 +451,6 @@ function render() {
   renderRoster(null);
   renderDuty(null);
   renderAssignments(null);
-  renderInvite(null);
   applyCorridor();
   requestAnimationFrame(() => { liftPark(); buildTicks(); });
 }
@@ -1909,47 +1907,6 @@ function renderDuty(raw) {
   applyFold("duty");
 }
 
-/* ================= 🎁 뮤즈(Muse) 초대코드 카드 =================
-   대표님 지시(2026-12-05)로 코드 값은 공개 화면에서 제거했다(비공개).
-   초대 문구·토큰 지급은 Muse 측 안내이고, 한국 지역 지원 여부는 확인되지 않았으므로 그대로 밝힌다. */
-const INVITE_DEFAULT = {
-  title: "🎁 뮤즈(Muse) 초대코드",
-  code: "비공개",
-  url: "https://muse.ai/join",
-  note: "가입 후 48시간 이내 설정에서 코드 입력 시 10억 토큰(초대 프로그램 안내) · 초대 문구는 Muse 측 안내이며, 한국 지역 지원 여부는 확인되지 않았습니다.",
-  updated: "07:50"
-};
-let INVITE = null;
-
-function inviteData(raw) {
-  const src = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
-  const str = (v, d) => (typeof v === "string" && v.trim()) ? v.trim() : d;
-  const url = (typeof src.url === "string" && /^https?:\/\//.test(src.url)) ? src.url : INVITE_DEFAULT.url;
-  return {
-    title: str(src.title, INVITE_DEFAULT.title),
-    code: str(src.code, INVITE_DEFAULT.code),
-    url,
-    note: str(src.note, INVITE_DEFAULT.note),
-    updated: str(src.updated, INVITE_DEFAULT.updated)
-  };
-}
-
-function renderInvite(raw) {
-  if (raw !== undefined) INVITE = inviteData(raw);
-  if (!INVITE) INVITE = inviteData(null);
-  const el = document.getElementById("pent-invite");
-  if (!el) return;
-  const d = INVITE;
-  el.innerHTML = `
-    <div class="iv-head"><span>${esc(d.title)}</span><em>${esc(d.updated)} 반영</em></div>
-    <div class="iv-body">
-      <span class="iv-code" id="iv-code">${esc(d.code)}</span>
-      ${d.code === "비공개" ? "" : `<button class="iv-copy" type="button" onclick="copyText(INVITE.code, this)" title="초대코드 복사">코드 복사</button>`}
-      <a class="iv-link" href="${esc(d.url)}" target="_blank" rel="noopener">muse.ai/join ↗</a>
-    </div>
-    <div class="iv-note">${esc(d.note)}</div>`;
-}
-
 /* ================= 상태 동기화 ================= */
 let STATUS = null;
 let lastSync = "";
@@ -2062,7 +2019,6 @@ function applyStatus(data) {
   renderRoster(src.roster);
   renderDuty(src.duty);
   renderAssignments(src.assignments);
-  renderInvite(src.invite);
   renderGoal(src.goal);
   renderTraffic(src.traffic);
   renderGuard(src.guard);
