@@ -5,7 +5,7 @@ const FLOORS = [
   { id: "f6", num: "6F", name: "경영진 · 👑 총괄·부총괄 · 🍉 수박이 · 🛠️ 일꾼", tone: "pent" },
   { id: "f5", num: "5F", name: "커머스·수익층 · 🛍️ 스마트스토어·위탁 · 🤝 브랜드커넥트 · 📈 적립", tone: "cyan" },
   { id: "f4", num: "4F", name: "블로그·애드센스층 · 💵 tudeori · 📚 머니리포트 · ✈️ 영문 · 📸 SNS", tone: "purple" },
-  { id: "f3", num: "3F", name: "창작소설층 · 📖 원고 보관(비공개 · 공개 연재 보류)", tone: "cyan" },
+  { id: "f3", num: "3F", name: "3F · 비어 있음(창작연재 캐릭터 삭제 · 12-05 대표님 지시)", tone: "cyan" },
   { id: "f2", num: "2F", name: "응모·티켓층 · 🎟️ 피클 티켓 · 🎁 공공 퀴즈·지원금 · 🏭 큐맥스", tone: "purple" }
 ];
 
@@ -161,25 +161,6 @@ const rooms = [
     issue: "",
     guide: "인스타·스레드(@tudeori.carlife)는 블로그 글의 유입 채널입니다. 11-30 운영을 재개해 /30 고급휘발유 콘텐츠를 게시했고 @daily.moneynote도 다시 돌아갔습니다. 창작소설 Threads 티저 2건은 보관(프로필 비노출) 상태이며, 숏츠 v5 업로드 채널은 대표님 결정을 기다립니다.",
     state: "working", ticker: "인스타 @tudeori.carlife 운영 재개(11-30 /30 고급휘발유 콘텐츠 게시) · @daily.moneynote 재개 · Threads 티저 2건 보관 유지", updated: "21:00"
-  },
-  {
-    id: "novel", floor: "f3", zone: "instinct", tag: "공동",
-    title: "📖 창작소설 연재팀", worker: "📖", name: "집필 3인",
-    say: "원고는 보관 중이에요!", foot: "공개 연재 보류 · 원고 내부 보관(비공개)",
-    task: "비공개 전환 완료 · 원고 내부 보관", taskState: "wait",
-    issue: "",
-    guide: "일꾼·뮤즈·큐 3인이 함께 쓴 창작소설 팀입니다. 2026-11-30 대표님 지시로 공개분 4편(목차 /24 · 1화 /25 · 2화 /29 · 3화 /31)을 비공개로 전환하고 Threads 티저 2건을 보관했습니다 — 삭제 없이 원고는 보존합니다. 1화 합작본·10화 시놉시스는 내부 보관이며, 공개 연재는 대표님 재개 지시가 있을 때 다시 시작합니다.",
-    state: "idle", ticker: "창작소설 4편(목차 /24 · 1화 /25 · 2화 /29 · 3화 /31) + Threads 티저 2건 비공개·보관 전환 완료(원고 보존) · 공개 연재 보류", updated: "21:00"
-  },
-  {
-    id: "novel_writer", floor: "f3", zone: "partner", tag: "투덜이",
-    title: "✍️ 연재 작가 · 404호", worker: "✍️", name: "연재 작가",
-    say: "원고 정리해 두었어요!",
-    foot: "404호 연재 보류 · 원고 비공개 보존",
-    task: "연재 보류 · 원고 보존", taskState: "wait",
-    issue: "",
-    guide: "창작소설 '404호'를 쓴 작가 자리입니다. 2026-11-30 공개분 4편을 비공개로 전환해 원고를 보존했고, 연재는 보류 상태입니다. 재개 지시가 있으면 3인 합작본부터 총괄·관리자 검수를 거쳐 순차 발행합니다.",
-    state: "idle", ticker: "404호 10화 — 공개 연재 보류(4편 비공개 · 원고 보존) · 재개 지시 시 3인 합작본부터", updated: "21:00"
   },
   {
     id: "ticket", floor: "f2", zone: "instinct", tag: "공동",
@@ -3701,7 +3682,6 @@ function applyCorridor() {
 const ROOM_TALK = {
   f5: [["brandconnect", "하나필터 원고 마무리됐어?"], ["commerce", "심사 결과만 기다리는 중이야"]],
   f4: [["tistory", "소화기 글 발행 준비됐지?"], ["haebyeongi_adsense", "응, 나는 11시 정보글부터 볼게"]],
-  f3: [["novel", "10화 시놉시스부터 맞춰 보자"], ["ticket", "좋아, 나는 초대글 쪽 마무리할게"]],
   f2: [["ticket", "링크만 붙이면 되게 준비하자"], ["public_quiz", "응, 16:30 응모도 같이 챙길게"]]
 };
 let talkRunning = false;
