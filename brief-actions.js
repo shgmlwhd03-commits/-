@@ -23,8 +23,8 @@
   function decide(id, state) {
     if (busy) return;
     var reason = '';
-    if (state === 'rejected') {
-      reason = window.prompt('반려 사유 (선택, 비워도 됩니다)', '');
+    if (state === 'rejected' || state === 'review') {
+      reason = window.prompt((state === 'review' ? '재심의 요청 사유' : '반려 사유') + ' (선택, 비워도 됩니다)', '');
       if (reason === null) return;
     } else if (!window.confirm(id + ' 안건 "승인"을 화면 클릭으로 기록할까요?\n(기록만 됩니다. 실행은 Slack 확인 후)')) return;
     if (!pin() && !ask()) return;
@@ -42,7 +42,8 @@
       var row = mk('div', 'pk-row');
       var ok = mk('button', 'pk-ok', '승인 기록'); ok.type = 'button'; ok.onclick = function () { decide(id, 'approved'); };
       var no = mk('button', 'pk-no', '반려 기록'); no.type = 'button'; no.onclick = function () { decide(id, 'rejected'); };
-      row.appendChild(ok); row.appendChild(no); s.appendChild(row);
+      var re = mk('button', 'pk-re', '재심의 요청'); re.type = 'button'; re.onclick = function () { decide(id, 'review'); };
+      row.appendChild(ok); row.appendChild(no); row.appendChild(re); s.appendChild(row);
       s.appendChild(mk('div', 'pk-note', '화면 클릭 기록 · 실행 아님 · Slack 확인 후'));
     });
     window.BriefUI.handled = true;
@@ -56,15 +57,16 @@
         if (!x) { pending++; window.BriefUI.setStatus(c.id, '', ''); return; }
         var who = (x.by || '') + ' · ' + fmt(x.ts);
         if (x.state === 'approved') window.BriefUI.setStatus(c.id, 'ok', '✅ 승인됨 (화면 기록) · ' + who);
-        else window.BriefUI.setStatus(c.id, 're', '🔁 재심의 대기' + (x.reason ? ' · 사유: ' + x.reason : '') + ' · ' + who);
+        else if (x.state === 'review') window.BriefUI.setStatus(c.id, 're', '🔁 재심의 요청 · 재심의 대기' + (x.reason ? ' · 사유: ' + x.reason : '') + ' · ' + who);
+        else window.BriefUI.setStatus(c.id, 'no', '🚫 반려됨 · 재심의 대기' + (x.reason ? ' · 사유: ' + x.reason : '') + ' · ' + who);
       });
       window.BriefUI.setPending(pending);
     }).catch(function () {});
   }
 
   var css = document.createElement('style');
-  css.textContent = '#brief .pk-row{display:flex;gap:8px}#brief .pk-row button{flex:1;min-height:44px;font-size:15px;font-weight:800;border-radius:10px;border:1px solid #475569;color:#e2e8f0;background:#1e293b;cursor:pointer}' +
-    '#brief .pk-row .pk-ok{background:#166534;border-color:#16a34a}#brief .pk-row .pk-no{background:#7f1d1d;border-color:#dc2626}' +
+  css.textContent = '#brief .pk-row{display:flex;flex-wrap:wrap;gap:8px}#brief .pk-row button{flex:1;min-height:44px;font-size:15px;font-weight:800;border-radius:10px;border:1px solid #475569;color:#e2e8f0;background:#1e293b;cursor:pointer}' +
+    '#brief .pk-row .pk-ok{background:#166534;border-color:#16a34a}#brief .pk-row .pk-no{background:#7f1d1d;border-color:#dc2626}#brief .pk-row .pk-re{background:#78350f;border-color:#f59e0b;flex-basis:100%}' +
     '#brief .pk-note{margin-top:4px;font-size:11.5px;color:#93a4c0}#brief .cd[data-st=re]{border-color:#f59e0b}';
   document.head.appendChild(css);
 
