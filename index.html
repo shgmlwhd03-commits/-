@@ -1873,6 +1873,15 @@
     line-height: 1.5;
   }
   .vtab-num.hide { display: none; }
+  /* 피클 사무실 미니앱 연결 버튼 */
+  a.vtab.pickle {
+    text-decoration: none;
+    color: #d9f0b8;
+    background: linear-gradient(180deg, #2f4d17, #22380f);
+    border-color: #5b8c2a;
+    box-shadow: 0 0 8px rgba(91, 140, 42, 0.35);
+  }
+  a.vtab.pickle:active { filter: brightness(1.2); }
   .bldg-body.vhide { display: none; }
 
   /* 방 전체를 눌러 현황판으로 들어가는 방 */
@@ -3189,6 +3198,7 @@
   <nav class="viewtabs" role="tablist" aria-label="화면 전환">
     <button class="vtab on" id="vtab-bldg" type="button" role="tab" aria-selected="true" onclick="setView('bldg')">🏢 전체 빌딩</button>
     <button class="vtab shop" id="vtab-shop" type="button" role="tab" aria-selected="false" onclick="setView('shop')">🛍️ 위탁판매실 <span class="vtab-num hide" id="shop-badge">0</span></button>
+    <a class="vtab pickle" href="https://pickle-brown.vercel.app" target="_blank" rel="noopener" aria-label="피클 사무실 미니앱 열기">🥒 피클 사무실</a>
   </nav>
 
   
