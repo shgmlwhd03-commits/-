@@ -44,6 +44,7 @@
   '#brief .slot{margin-top:8px;min-height:0}#brief .slot .fb{font-size:13px;color:#93a4c0}' +
   '#brief .stt{margin-top:6px;font-size:13.5px;font-weight:700}' +
   '#brief .cd[data-st=ok]{border-color:#16a34a}#brief .cd[data-st=no]{border-color:#dc2626}' +
+  'body.rep .sky{display:none!important}body.rep{background:#05070d!important}#panel-brief{background:#05070d}' +
   '#legacy{max-width:860px;margin:6px auto 10px;border:1px solid #1d2b45;border-radius:12px;background:#080d18}' +
   '#legacy>summary{cursor:pointer;padding:12px;font-size:14px;color:#cdd8ea;list-style:none}' +
   '#legacy>summary::-webkit-details-marker{display:none}#legacy>summary b{color:#7dd3fc}' +
@@ -80,7 +81,6 @@
       r.appendChild(w); b1.appendChild(r);
     });
     b1.appendChild(el('p', 'note', '방문·클릭 실측값은 상세·기록의 "채널별 일일 방문·클릭" 전광판에 들어옵니다. 값 옆 표시: 사실 = 문서·화면으로 확인, 추정 = 짐작, 미확인 = 확인 안 됨.'));
-    root.appendChild(b1);
 
     var b2 = el('section', 'bx'); b2.setAttribute('aria-label', '결재함');
     var h2 = el('h2', null, '🗂️ 결재함 · 대표 승인 대기 ' + d.decisions.length + '건'); h2.appendChild(el('em', null, '결정만 기록 · 실행은 Slack 확인 후')); b2.appendChild(h2);
@@ -111,7 +111,8 @@
     [['✅ 한 일', d.done], ['⛔ 막힌 일', d.blocked]].forEach(function (p) {
       var s = el('div'); s.appendChild(el('h3', null, p[0])); var u = el('ul'); p[1].forEach(function (x) { u.appendChild(el('li', null, x)); }); s.appendChild(u); tw.appendChild(s);
     });
-    b4.appendChild(tw); b4.appendChild(el('p', 'note', d.source)); root.appendChild(b4);
+    b4.appendChild(tw); b4.appendChild(el('p', 'note', d.source));
+    root.appendChild(b1); root.appendChild(b4);
     window.__briefData = d;
     var ev; try { ev = new CustomEvent('brief:cards-ready', { detail: { decisions: d.decisions } }); document.dispatchEvent(ev); } catch (e) {}
     setBadge(window.BriefUI.pending == null ? d.decisions.length : window.BriefUI.pending);
@@ -137,6 +138,7 @@
     document.getElementById('mt-brief').classList.toggle('on', b); document.getElementById('mt-office').classList.toggle('on', !b);
     document.getElementById('mt-brief').setAttribute('aria-selected', String(b)); document.getElementById('mt-office').setAttribute('aria-selected', String(!b));
     if (!keep) { try { history.replaceState(null, '', b ? '#report' : location.pathname + location.search); } catch (e) {} }
+    document.body.classList.toggle('rep', b);
     if (!b) { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
     window.scrollTo(0, 0);
   }
