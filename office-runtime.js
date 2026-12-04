@@ -1910,11 +1910,11 @@ function renderDuty(raw) {
 }
 
 /* ================= 🎁 뮤즈(Muse) 초대코드 카드 =================
-   대표님 지시(2026-11-27 07:49~07:50)로 코드를 50KW4O로 반영한다.
+   대표님 지시(2026-12-05)로 코드 값은 공개 화면에서 제거했다(비공개).
    초대 문구·토큰 지급은 Muse 측 안내이고, 한국 지역 지원 여부는 확인되지 않았으므로 그대로 밝힌다. */
 const INVITE_DEFAULT = {
   title: "🎁 뮤즈(Muse) 초대코드",
-  code: "50KW4O",
+  code: "비공개",
   url: "https://muse.ai/join",
   note: "가입 후 48시간 이내 설정에서 코드 입력 시 10억 토큰(초대 프로그램 안내) · 초대 문구는 Muse 측 안내이며, 한국 지역 지원 여부는 확인되지 않았습니다.",
   updated: "07:50"
@@ -1944,7 +1944,7 @@ function renderInvite(raw) {
     <div class="iv-head"><span>${esc(d.title)}</span><em>${esc(d.updated)} 반영</em></div>
     <div class="iv-body">
       <span class="iv-code" id="iv-code">${esc(d.code)}</span>
-      <button class="iv-copy" type="button" onclick="copyText(INVITE.code, this)" title="초대코드 복사">코드 복사</button>
+      ${d.code === "비공개" ? "" : `<button class="iv-copy" type="button" onclick="copyText(INVITE.code, this)" title="초대코드 복사">코드 복사</button>`}
       <a class="iv-link" href="${esc(d.url)}" target="_blank" rel="noopener">muse.ai/join ↗</a>
     </div>
     <div class="iv-note">${esc(d.note)}</div>`;
