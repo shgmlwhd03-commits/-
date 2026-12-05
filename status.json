@@ -110,11 +110,11 @@
   "updated": "08:30"
  },
  "ceo_haebyeong": {
-  "status": "working",
-  "ticker": "블로그 50주제 1차 — 8번(창 아래 책상 찬바람)·2번(방마다 습도·외풍 차이) 비공개 초안 2편 작성 중 · 공식 출처·자체 도해 · 발행 없음",
-  "nowTask": "8·2번 비공개 초안 작성",
-  "nowState": "work",
-  "updated": "12:38"
+  "status": "idle",
+  "ticker": "블로그 50주제 1차 — 8번·2번 비공개 초안 2편 완성(자체 도해 4장) · 뮤즈·총괄 검수 대기 · 발행·업로드 없음",
+  "nowTask": "초안 보고 완료 · 검수 대기",
+  "nowState": "wait",
+  "updated": "12:41"
  },
  "ceo_tudeori": {
   "status": "working",
