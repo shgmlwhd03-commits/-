@@ -2976,17 +2976,19 @@
   .goal-meter { margin: 5px 0 4px; height: 5px; border-radius: 3px; background: rgba(148, 163, 184, 0.25); overflow: hidden; }
   .goal-meter i { display: block; height: 100%; width: 0%; border-radius: 3px; background: linear-gradient(90deg, #22d3ee, #38bdf8 60%, #fbbf24); transition: width 0.6s ease; box-shadow: 0 0 8px rgba(56,189,248,.7); }
 
-  /* ================= 📊 채널별 일일 방문·클릭 전광판 ================= */
-  .trf { position: relative; z-index: 2; margin: 6px 8px 0; padding: 6px 8px; border-radius: 10px; background: rgba(8, 14, 28, 0.9); border: 1px solid rgba(125, 211, 252, 0.28); }
-  .trf-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 10px; color: #e0f2fe; }
-  .trf-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.5px; color: #7c93ab; }
-  .trf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-  .trf-cell { min-width: 0; padding: 4px 6px; border-radius: 8px; background: rgba(2, 8, 20, 0.8); border: 1px solid rgba(56, 189, 248, 0.25); }
-  .trf-cell b { display: block; font-size: 8.5px; font-weight: 800; color: #8aa0b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .trf-cell .trf-num { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
-  .trf-cell .trf-sub { display: block; font-size: 8px; color: #7c93ab; }
-  .trf-cell.none .trf-num { color: #64748b; font-size: 12px; text-shadow: none; letter-spacing: 0; }
-  .trf-note { margin: 4px 0 0; font-size: 8px; color: #7c93ab; }
+  /* ================= 📊 채널별 일일 방문·클릭 전광판 (첫 화면 상시 표시) =================
+     12-05: 보고·결재 탭의 접힌 '상세·기록' 안에만 있어 첫 화면에서 보이지 않던 문제 수정 — 첫 화면 탭 바로 아래로 이동 */
+  .trf { position: relative; z-index: 4; width: 100%; max-width: 860px; margin: 0 auto 8px; padding: 7px 9px; border-radius: 10px; background: linear-gradient(180deg, rgba(8, 32, 48, 0.94), rgba(7, 13, 24, 0.96)); border: 1px solid rgba(125, 211, 252, 0.32); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+  .trf-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; font-size: 12px; color: #e0f2fe; }
+  .trf-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: #7c93ab; }
+  .trf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .trf-cell { min-width: 0; padding: 5px 7px; border-radius: 8px; background: rgba(2, 8, 20, 0.8); border: 1px solid rgba(56, 189, 248, 0.25); }
+  .trf-cell b { display: block; font-size: 10px; font-weight: 800; color: #8aa0b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trf-cell .trf-num { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
+  .trf-cell .trf-sub { display: block; font-size: 9.5px; color: #7c93ab; }
+  .trf-cell.none .trf-num { color: #64748b; font-size: 14px; text-shadow: none; letter-spacing: 0; }
+  .trf-note { margin: 5px 0 0; font-size: 9px; color: #7c93ab; }
+  @media (min-width: 561px) { .trf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .goal-chips { display: flex; flex-wrap: wrap; gap: 3px; }
   .goal-chips .gchip {
@@ -3131,11 +3133,18 @@
     <button class="mtab alert" id="mt-brief" type="button" role="tab" aria-selected="false">📌 보고·결재 <span class="mt-n" id="mt-n"></span></button>
   </div>
 
+  <!-- 📊 채널별 일일 방문·클릭 전광판 — 첫 화면(사무실·보고·결재 공통) 탭 바로 아래 상시 표시 -->
+  <section class="trf" id="trf" aria-label="채널별 오늘 방문수·클릭수 전광판">
+    <div class="trf-head"><b>📊 채널별 일일 방문·클릭</b><span class="trf-date" id="trf-date">집계 대기</span></div>
+    <div class="trf-grid" id="trf-grid"></div>
+    <p class="trf-note" id="trf-note">각 채널 공식 통계 기준 · 확인된 값만 표시 · 숫자가 없으면 집계 대기</p>
+  </section>
+
   <div id="panel-brief" hidden>
   <!-- 📌 한눈 요약 (brief.js · brief.json) -->
   <section id="brief" aria-label="대표 한눈 요약"></section>
 
-  <details class="legacy" id="legacy"><summary>📂 <b>상세·기록</b> 보기 (목표·방문 전광판·승인 창구·신호등, 기존 내용 그대로)<span id="legacy-count"></span></summary>
+  <details class="legacy" id="legacy"><summary>📂 <b>상세·기록</b> 보기 (목표·승인 창구·신호등, 기존 내용 그대로)<span id="legacy-count"></span></summary>
   <!-- 🎯 목표 바: 월 1,000만 원 · 전 채널 수익화 연동 (status.json goal) -->
   <section class="goal-bar" id="goal-bar" aria-label="이번 목표 · 월 1,000만 원 수익">
     <div class="goal-main">
@@ -3146,13 +3155,6 @@
     <div class="goal-meter" role="img" aria-label="목표 달성률"><i id="goal-fill"></i></div>
     <div class="goal-chips" id="goal-chips"></div>
     <p class="goal-note" id="goal-note"></p>
-  </section>
-
-  <!-- 📊 채널별 일일 방문·클릭 전광판 (status.json traffic 이 오면 숫자 표시 · 없으면 집계 대기) -->
-  <section class="trf" id="trf" aria-label="채널별 오늘 방문수·클릭수 전광판">
-    <div class="trf-head"><b>📊 채널별 일일 방문·클릭</b><span class="trf-date" id="trf-date">집계 대기</span></div>
-    <div class="trf-grid" id="trf-grid"></div>
-    <p class="trf-note" id="trf-note">각 채널 공식 통계 기준 · 확인된 값만 표시 · 숫자가 없으면 집계 대기</p>
   </section>
 
   <!-- 🗂️ 대표 승인 창구: 대표님 승인·결정이 필요한 안건만 표시 -->
