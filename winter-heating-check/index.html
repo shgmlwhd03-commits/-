@@ -235,9 +235,9 @@
     <div class="card">
       <h3>창 규격별 방풍비닐</h3>
       <ul class="links">
-        <li><a href="https://mkt.shopping.naver.com/link/6b1120111f5542729fcb359a" target="_blank" rel="sponsored noopener">창문 방풍비닐 300×200 (초특대형)</a></li>
-        <li><a href="https://mkt.shopping.naver.com/link/6b112011e702ae2dd223b512" target="_blank" rel="sponsored noopener">자석 현관문 커튼 120×210 · 150×230</a></li>
-        <li><a href="https://mkt.shopping.naver.com/link/6b112011e702ae2dd223b513" target="_blank" rel="sponsored noopener">현관 방풍비닐 200×240 (초특대형)</a></li>
+        <li><a href="https://mkt.shopping.naver.com/link/6b1120111f5542729fcb359a" data-store-click="1" target="_blank" rel="sponsored noopener">창문 방풍비닐 300×200 (초특대형)</a></li>
+        <li><a href="https://mkt.shopping.naver.com/link/6b112011e702ae2dd223b512" data-store-click="1" target="_blank" rel="sponsored noopener">자석 현관문 커튼 120×210 · 150×230</a></li>
+        <li><a href="https://mkt.shopping.naver.com/link/6b112011e702ae2dd223b513" data-store-click="1" target="_blank" rel="sponsored noopener">현관 방풍비닐 200×240 (초특대형)</a></li>
       </ul>
       <p class="disclosure">이 사이트 운영자가 판매하는 상품으로 이동하는 링크입니다(제휴·광고 링크). 가격·배송·재고는 링크에서 직접 확인해 주세요. 구매를 권하는 것이 아니라 규격을 비교하는 용도로 안내합니다.</p>
     </div>
@@ -268,6 +268,7 @@
   <ul class="small muted" style="padding-left:18px">
     <li>이 페이지는 일반적인 생활 정보를 정리한 자가점검 도구입니다. 시공·보수 판단은 현장 상태와 전문가 확인에 따라 달라질 수 있습니다.</li>
     <li>회원가입·로그인·쿠키를 쓰지 않습니다. 체크리스트 표시는 브라우저의 로컬 저장소(localStorage)에만 남고 서버로 전송되지 않습니다.</li>
+    <li>상품 링크 클릭 수는 쿠키·식별자 없이 하루 단위로 익명 집계됩니다(누가 눌렀는지는 남지 않습니다).</li>
     <li>광고·제휴 링크가 포함된 경우 해당 위치에 표시했습니다.</li>
   </ul>
 </section>
@@ -372,6 +373,30 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장이 막힌 브라우저는 무시 */ }
   }
   update();
+})();
+</script>
+<script>
+/* ---------- 스토어 링크 클릭 비콘 (익명 · 개인정보 0건) ----------
+   상품 링크 3종을 누르면 하루 단위 키에 1을 더한다. 쿠키·식별자·리퍼러를 보내지 않고,
+   이동(새 탭 열기)은 그대로 둔다. 집계 실패가 링크 이동을 막지 않는다. */
+(function () {
+  "use strict";
+  var ENDPOINT = "https://abacus.jasoncameron.dev/hit/haebyeongi7/store-click-";
+  function ping() {
+    try {
+      var day = new Date(Date.now() + 324e5).toISOString().slice(0, 10);   /* 한국시간 날짜 */
+      var img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.src = ENDPOINT + day + "?t=" + Date.now();
+    } catch (e) { /* 무시 */ }
+  }
+  function storeLink(el) {
+    return (el && el.closest) ? el.closest("a[data-store-click]") : null;
+  }
+  document.addEventListener("click", function (e) { if (storeLink(e.target)) ping(); }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && storeLink(e.target)) ping();
+  }, true);
 })();
 </script>
 </body>
