@@ -81,7 +81,7 @@
       var m = el('div', 'm', c.metric); m.appendChild(el('span', 'tg ' + tagCls(c.tag), c.tag)); w.appendChild(m);
       r.appendChild(w); b1.appendChild(r);
     });
-    b1.appendChild(el('p', 'note', '방문·클릭 실측값은 상세·기록의 "채널별 일일 방문·클릭" 전광판에 들어옵니다. 값 옆 표시: 사실 = 문서·화면으로 확인, 추정 = 짐작, 미확인 = 확인 안 됨.'));
+    b1.appendChild(el('p', 'note', '방문·클릭 실측값은 화면 맨 위 "채널별 일일 방문·클릭" 전광판에 들어옵니다. 값 옆 표시: 사실 = 문서·화면으로 확인, 추정 = 짐작, 미확인 = 확인 안 됨.'));
 
     var b2 = el('section', 'bx'); b2.setAttribute('aria-label', '결재함');
     var h2 = el('h2', null, '🗂️ 결재함 · 대표 승인 대기 ' + d.decisions.length + '건'); h2.appendChild(el('em', null, '결정만 기록 · 실행은 Slack 확인 후')); b2.appendChild(h2);
