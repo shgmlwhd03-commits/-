@@ -752,6 +752,7 @@ const TRAFFIC_CHANNELS = [
 let TRAFFIC_CFG = null;      // traffic.self (카운터 설정)
 let TRAFFIC_LIST = [];       // traffic.channels
 const TRAFFIC_SELF = {};     // 채널 key → { value, at, state } 자체 실시간 값
+const TRAFFIC_CLICK = {};    // 채널 key → { value, at, state } 외부 마케팅 링크 클릭(준실시간)
 let trafficSelfTimer = null;
 
 const trfInt = v => (typeof v === "number" && isFinite(v) && v >= 0) ? Math.round(v) : null;
@@ -774,6 +775,20 @@ function trfSelfHtml(ch, key) {
   if (v !== null) return `<span class="trf-self on" id="trf-self-${esc(key)}">자체 ${v.toLocaleString("ko-KR")}${s.grabbed ? " · " + trfHhmm(s.grabbed) : ""}</span>`;
   return `<span class="trf-self wait" id="trf-self-${esc(key)}">자체 집계 중</span>`;
 }
+function trfClickHtml(c, src) {
+  const k = (src && src.click && typeof src.click === "object") ? src.click : {};
+  const cellKey = c.key;                       // 예: smartstore_click
+  const live = TRAFFIC_CLICK[cellKey];
+  const st = trfInt(k.today);
+  const label = "외부 마케팅 링크 경유";
+  if (live && live.state === "ok") {
+    return `<div class="trf-cell click"><b>${esc(c.label)}</b><span class="trf-num" id="trf-click-${esc(cellKey)}">${live.value.toLocaleString("ko-KR")}</span><span class="trf-sub" id="trf-click-sub-${esc(cellKey)}">${esc(label)} · 실시간</span></div>`;
+  }
+  if (st !== null) {
+    return `<div class="trf-cell click"><b>${esc(c.label)}</b><span class="trf-num" id="trf-click-${esc(cellKey)}">${st.toLocaleString("ko-KR")}</span><span class="trf-sub" id="trf-click-sub-${esc(cellKey)}">${esc(label)} · ${esc(k.checked ? trfHhmm(k.checked) + " 기준" : "집계값")}</span></div>`;
+  }
+  return `<div class="trf-cell click none"><b>${esc(c.label)}</b><span class="trf-num" id="trf-click-${esc(cellKey)}">집계 전</span><span class="trf-sub" id="trf-click-sub-${esc(cellKey)}">${esc(label)} · 집계 전</span></div>`;
+}
 function renderTraffic(raw) {
   const grid = document.getElementById("trf-grid");
   if (!grid) return;
@@ -788,8 +803,7 @@ function renderTraffic(raw) {
       const src = find(c.clickOf);
       const k = (src.click && typeof src.click === "object") ? src.click : null;
       if (!k) return;                       // 값 구조가 준비되기 전에는 칸을 만들지 않는다
-      const today = trfInt(k.today);
-      cells.push(`<div class="trf-cell click${today === null ? " none" : ""}"><b>${esc(c.label)}</b><span class="trf-num">${today === null ? "집계 전" : today.toLocaleString("ko-KR")}</span><span class="trf-sub">외부 마케팅 링크 경유</span></div>`);
+      cells.push(trfClickHtml(c, src));
       return;
     }
     const ch = find(c.key);
@@ -801,9 +815,10 @@ function renderTraffic(raw) {
   const d = document.getElementById("trf-date");
   if (d) d.textContent = (typeof t.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(t.date)) ? t.date + " · 공식(일 2회) + 자체(실시간)" : "집계 대기";
   refreshTrafficSelf();                     // 자체 실시간 수치를 바로 읽어온다
+  refreshTrafficClick();
   if (!trafficSelfTimer) {
     const sec = (TRAFFIC_CFG && Number(TRAFFIC_CFG.refresh_sec) > 0) ? Number(TRAFFIC_CFG.refresh_sec) : 60;
-    trafficSelfTimer = setInterval(refreshTrafficSelf, Math.max(20, sec) * 1000);
+    trafficSelfTimer = setInterval(() => { refreshTrafficSelf(); refreshTrafficClick(); }, Math.max(20, sec) * 1000);
   }
 }
 /* 자체(준실시간) 수치: 블로그에 삽입한 익명 카운터의 공개 JSON을 직접 읽는다.
@@ -834,6 +849,42 @@ async function refreshTrafficSelf() {
       const tmp = document.createElement("div");
       tmp.innerHTML = trfSelfHtml(c, c.key);
       if (tmp.firstElementChild) el.replaceWith(tmp.firstElementChild);
+    }
+  }));
+}
+
+/* 외부 마케팅 링크 클릭(준실시간): 시범 사이트가 남기는 익명 카운터 키(store-click-YYYY-MM-DD)를 직접 읽는다.
+   오늘 아직 0건이면 404가 오므로 0으로 본다. 실패하면 마지막 status.json 값 유지(추정값 금지). */
+async function refreshTrafficClick() {
+  const cfg = TRAFFIC_CFG;
+  if (!cfg || cfg.enabled !== true || !cfg.endpoint || !cfg.namespace) return;
+  const day = trfDay();
+  const base = String(cfg.endpoint).replace(/\/+$/, "");
+  const targets = TRAFFIC_LIST.filter(c => c && c.click && c.click.deployed === true && typeof c.click.key === "string" && c.click.key);
+  await Promise.all(targets.map(async ch => {
+    const cellKey = ch.key + "_click";
+    const url = base + "/get/" + encodeURIComponent(cfg.namespace) + "/" + encodeURIComponent(ch.click.key + "-" + day);
+    try {
+      const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      let v;
+      if (res.status === 404) v = 0;
+      else if (!res.ok) throw new Error("HTTP " + res.status);
+      else {
+        const j = await res.json();
+        v = trfInt(Number(j && j.value));
+        if (v === null) throw new Error("bad value");
+      }
+      TRAFFIC_CLICK[cellKey] = { value: v, at: Date.now(), state: "ok" };
+    } catch (e) {
+      TRAFFIC_CLICK[cellKey] = Object.assign({}, TRAFFIC_CLICK[cellKey], { state: "error", at: Date.now() });
+    }
+    const st = TRAFFIC_CLICK[cellKey];
+    const num = document.getElementById("trf-click-" + cellKey);
+    const sub = document.getElementById("trf-click-sub-" + cellKey);
+    if (num && sub && st && st.state === "ok") {
+      num.textContent = st.value.toLocaleString("ko-KR");
+      if (num.parentElement) num.parentElement.classList.remove("none");
+      sub.textContent = "외부 마케팅 링크 경유 · 실시간";
     }
   }));
 }
