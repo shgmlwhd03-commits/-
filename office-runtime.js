@@ -732,30 +732,110 @@ function goalData(raw) {
 }
 
 /* ================= 📊 채널별 일일 방문·클릭 전광판 =================
-   status.json traffic = { date:"YYYY-MM-DD", unit:"방문"|"클릭", channels:[{ key, today, yesterday }] } 이 오면 숫자를 표시한다.
-   숫자가 없거나 확인되지 않은 채널은 '집계 대기'로 둔다(추정·더미 값 금지). 채널 목록은 고정. */
+   status.json traffic =
+     { date, unit, updated,
+       self:{ enabled, provider:"abacus", endpoint, namespace, unit, refresh_sec, note },
+       channels:[ { key, today, yesterday,                 ← 기존 형식(공식값 미러) 그대로 호환 유지
+                   official:{ today, yesterday, checked, source },   ← 공식(플랫폼 통계, 하루 1~2회)
+                   self:{ deployed, key, today, grabbed },           ← 자체(블로그 삽입 익명 카운터, 준실시간)
+                   click:{ today, yesterday, checked, note } } ] }    ← 스마트스토어 외부 마케팅 링크 클릭
+   - 자체 값은 화면이 카운터 공개 API를 직접 읽어(캐시 없음) refresh_sec마다 갱신한다.
+     봇·광고차단·우리 검수 접속이 섞일 수 있어 공식 통계와 다르다(라벨 분리 표기).
+   - 확인되지 않은 값은 '집계 대기'/'집계 전'. 추정·더미 값 금지. 채널 목록은 고정. */
 const TRAFFIC_CHANNELS = [
   { key: "daily-money-note", label: "티스토리 · 데일리 머니리포트" },
   { key: "tudeori", label: "티스토리 · 투덜이" },
   { key: "koreatravelnote2026", label: "여행블로그" },
-  { key: "smartstore", label: "스마트스토어 · 부를지니마켓" }
+  { key: "smartstore", label: "스마트스토어 · 부를지니마켓" },
+  { key: "smartstore_click", label: "스토어 유입 클릭", clickOf: "smartstore" }
 ];
+let TRAFFIC_CFG = null;      // traffic.self (카운터 설정)
+let TRAFFIC_LIST = [];       // traffic.channels
+const TRAFFIC_SELF = {};     // 채널 key → { value, at, state } 자체 실시간 값
+let trafficSelfTimer = null;
+
+const trfInt = v => (typeof v === "number" && isFinite(v) && v >= 0) ? Math.round(v) : null;
+const trfDay = () => new Date(Date.now() + 324e5).toISOString().slice(0, 10);   // 한국시간 날짜(UTC+9)
+const trfHhmm = iso => { const m = /T?(\d{2}:\d{2})/.exec(String(iso || "")); return m ? m[1] : ""; };
+function trfOfficial(ch) {
+  const o = (ch && ch.official && typeof ch.official === "object") ? ch.official : null;
+  return {
+    today: trfInt(o ? o.today : (ch ? ch.today : null)),
+    yesterday: trfInt(o ? o.yesterday : (ch ? ch.yesterday : null)),
+    checked: (o && typeof o.checked === "string") ? o.checked : ""
+  };
+}
+function trfSelfHtml(ch, key) {
+  const s = (ch && ch.self && typeof ch.self === "object") ? ch.self : null;
+  if (!s || s.deployed !== true) return `<span class="trf-self off" id="trf-self-${esc(key)}">자체 미연결</span>`;
+  const live = TRAFFIC_SELF[key];
+  if (live && live.state === "ok") return `<span class="trf-self on" id="trf-self-${esc(key)}">자체 ${live.value.toLocaleString("ko-KR")} · 실시간</span>`;
+  const v = trfInt(s.today);
+  if (v !== null) return `<span class="trf-self on" id="trf-self-${esc(key)}">자체 ${v.toLocaleString("ko-KR")}${s.grabbed ? " · " + trfHhmm(s.grabbed) : ""}</span>`;
+  return `<span class="trf-self wait" id="trf-self-${esc(key)}">자체 집계 중</span>`;
+}
 function renderTraffic(raw) {
   const grid = document.getElementById("trf-grid");
   if (!grid) return;
   const t = raw && typeof raw === "object" ? raw : {};
-  const list = Array.isArray(t.channels) ? t.channels : [];
-  const unit = t.unit === "클릭" ? "클릭" : "방문";
-  const num = v => (typeof v === "number" && isFinite(v) && v >= 0) ? v : null;
-  grid.innerHTML = TRAFFIC_CHANNELS.map(c => {
-    const hit = list.find(x => x && x.key === c.key) || {};
-    const today = num(hit.today), yest = num(hit.yesterday);
-    if (today === null) return `<div class="trf-cell none"><b>${esc(c.label)}</b><span class="trf-num">집계 대기</span><span class="trf-sub">오늘 ${unit}수</span></div>`;
-    const sub = yest === null ? "어제 –" : "어제 " + yest.toLocaleString("ko-KR");
-    return `<div class="trf-cell"><b>${esc(c.label)}</b><span class="trf-num">${today.toLocaleString("ko-KR")}</span><span class="trf-sub">오늘 ${unit}수 · ${sub}</span></div>`;
-  }).join("");
+  TRAFFIC_CFG = (t.self && typeof t.self === "object") ? t.self : null;
+  const list = Array.isArray(t.channels) ? t.channels.filter(c => c && typeof c === "object") : [];
+  TRAFFIC_LIST = list;
+  const find = key => list.find(c => c.key === key) || {};
+  const cells = [];
+  TRAFFIC_CHANNELS.forEach(c => {
+    if (c.clickOf) {
+      const src = find(c.clickOf);
+      const k = (src.click && typeof src.click === "object") ? src.click : null;
+      if (!k) return;                       // 값 구조가 준비되기 전에는 칸을 만들지 않는다
+      const today = trfInt(k.today);
+      cells.push(`<div class="trf-cell click${today === null ? " none" : ""}"><b>${esc(c.label)}</b><span class="trf-num">${today === null ? "집계 전" : today.toLocaleString("ko-KR")}</span><span class="trf-sub">외부 마케팅 링크 경유</span></div>`);
+      return;
+    }
+    const ch = find(c.key);
+    const o = trfOfficial(ch);
+    const yst = o.yesterday === null ? "공식 어제 –" : "공식 어제 " + o.yesterday.toLocaleString("ko-KR");
+    cells.push(`<div class="trf-cell${o.today === null ? " none" : ""}"><b>${esc(c.label)}</b><span class="trf-num">${o.today === null ? "집계 대기" : o.today.toLocaleString("ko-KR")}</span><span class="trf-sub">${esc(yst)}</span>${trfSelfHtml(ch, c.key)}</div>`);
+  });
+  grid.innerHTML = cells.join("");
   const d = document.getElementById("trf-date");
-  if (d) d.textContent = (typeof t.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(t.date)) ? t.date + " 기준" : "집계 대기";
+  if (d) d.textContent = (typeof t.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(t.date)) ? t.date + " · 공식(일 2회) + 자체(실시간)" : "집계 대기";
+  refreshTrafficSelf();                     // 자체 실시간 수치를 바로 읽어온다
+  if (!trafficSelfTimer) {
+    const sec = (TRAFFIC_CFG && Number(TRAFFIC_CFG.refresh_sec) > 0) ? Number(TRAFFIC_CFG.refresh_sec) : 60;
+    trafficSelfTimer = setInterval(refreshTrafficSelf, Math.max(20, sec) * 1000);
+  }
+}
+/* 자체(준실시간) 수치: 블로그에 삽입한 익명 카운터의 공개 JSON을 직접 읽는다.
+   카운터가 오늘 아직 0건이면 404가 오므로 0으로 본다. 실패하면 마지막 status.json 값 유지. */
+async function refreshTrafficSelf() {
+  const cfg = TRAFFIC_CFG;
+  if (!cfg || cfg.enabled !== true || !cfg.endpoint || !cfg.namespace) return;
+  const day = trfDay();
+  const base = String(cfg.endpoint).replace(/\/+$/, "");
+  const targets = TRAFFIC_LIST.filter(c => c && c.self && c.self.deployed === true && typeof c.self.key === "string" && c.self.key);
+  await Promise.all(targets.map(async c => {
+    const url = base + "/get/" + encodeURIComponent(cfg.namespace) + "/" + encodeURIComponent(c.self.key + "-" + day);
+    try {
+      const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (res.status === 404) TRAFFIC_SELF[c.key] = { value: 0, at: Date.now(), state: "ok" };
+      else if (!res.ok) throw new Error("HTTP " + res.status);
+      else {
+        const j = await res.json();
+        const v = trfInt(Number(j && j.value));
+        if (v === null) throw new Error("bad value");
+        TRAFFIC_SELF[c.key] = { value: v, at: Date.now(), state: "ok" };
+      }
+    } catch (e) {
+      TRAFFIC_SELF[c.key] = Object.assign({}, TRAFFIC_SELF[c.key], { state: "error", at: Date.now() });
+    }
+    const el = document.getElementById("trf-self-" + c.key);
+    if (el) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = trfSelfHtml(c, c.key);
+      if (tmp.firstElementChild) el.replaceWith(tmp.firstElementChild);
+    }
+  }));
 }
 
 function renderGoal(raw) {
