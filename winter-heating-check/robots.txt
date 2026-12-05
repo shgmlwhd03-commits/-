@@ -1,0 +1,7 @@
+# 겨울 집 점검 노트 (시범 사이트) — 2026-12-05
+# 참고: 검색로봇은 호스트 최상위(https://shgmlwhd03-commits.github.io/robots.txt)만 읽습니다.
+# 이 사이트는 GitHub Pages 프로젝트 경로라 그 최상위 파일이 없으며(404 = 전체 허용), 아래 내용은 기록용입니다.
+User-agent: *
+Allow: /
+
+Sitemap: https://shgmlwhd03-commits.github.io/-/winter-heating-check/sitemap.xml
