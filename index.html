@@ -2987,8 +2987,13 @@
   .trf-cell .trf-num { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
   .trf-cell .trf-sub { display: block; font-size: 9.5px; color: #7c93ab; }
   .trf-cell.none .trf-num { color: #64748b; font-size: 14px; text-shadow: none; letter-spacing: 0; }
+  .trf-cell .trf-self { display: block; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; }
+  .trf-cell .trf-self.on { color: #67e8f9; }
+  .trf-cell .trf-self.wait, .trf-cell .trf-self.off { color: #64748b; font-weight: 500; }
+  .trf-cell.click .trf-num { color: #fbbf24; text-shadow: none; }
+  .trf-cell.click .trf-self { display: none; }
   .trf-note { margin: 5px 0 0; font-size: 9px; color: #7c93ab; }
-  @media (min-width: 561px) { .trf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 561px) { .trf-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
   .goal-chips { display: flex; flex-wrap: wrap; gap: 3px; }
   .goal-chips .gchip {
@@ -3137,7 +3142,7 @@
   <section class="trf" id="trf" aria-label="채널별 오늘 방문수·클릭수 전광판">
     <div class="trf-head"><b>📊 채널별 일일 방문·클릭</b><span class="trf-date" id="trf-date">집계 대기</span></div>
     <div class="trf-grid" id="trf-grid"></div>
-    <p class="trf-note" id="trf-note">각 채널 공식 통계 기준 · 확인된 값만 표시 · 숫자가 없으면 집계 대기</p>
+    <p class="trf-note" id="trf-note"><b>공식</b> = 각 플랫폼 통계(하루 1~2회 확인) · <b>자체</b> = 블로그에 1줄 삽입한 익명 카운터(쿠키 없음, 60초 갱신) — 봇·검수 접속이 섞여 공식과 다를 수 있음 · 확인된 값만 표시(없으면 집계 대기/집계 전)</p>
   </section>
 
   <div id="panel-brief" hidden>
